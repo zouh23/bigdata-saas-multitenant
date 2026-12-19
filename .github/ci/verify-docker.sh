@@ -5,7 +5,7 @@ mkdir -p preuves-docker lake/bronze/history lake/silver
 chmod -R a+rwX lake preuves-docker
 
 spark_submit() {
-  docker compose exec -T -u root -e SPARK_MASTER_URL=spark://spark-master:7077 spark-master \
+  docker compose exec -T -u 185 -e SPARK_MASTER_URL=spark://spark-master:7077 spark-master \
     /opt/spark/bin/spark-submit --master spark://spark-master:7077 \
     --conf spark.driver.host=spark-master --conf spark.driver.bindAddress=0.0.0.0 \
     --conf spark.cores.max=4 --conf spark.executor.memory=1g \
@@ -43,6 +43,10 @@ python producer.py --mode file --n 50000 --output orders_history.jsonl
 cp orders_history.jsonl lake/bronze/history/
 spark_submit /project/partie2_rdd.py | tee preuves-docker/partie2.log
 spark_submit /project/partie3_dataframe.py | tee preuves-docker/partie3.log
+docker compose cp lake/bronze/history/orders_history.jsonl minio:/tmp/orders_history.jsonl
+docker compose cp lake/silver/orders_history minio:/tmp/orders_history
+docker compose exec -T minio mc cp /tmp/orders_history.jsonl local/lake/bronze/history/orders_history.jsonl
+docker compose exec -T minio mc cp --recursive /tmp/orders_history/ local/lake/silver/orders_history/
 
 # Deux groupes de données permettent de contrôler la reprise et la fermeture des fenêtres.
 python .github/ci/seed_orders.py before
@@ -62,7 +66,7 @@ Path('preuves-docker/silver-verification.json').write_text(json.dumps(data, inde
 PY
 
 docker compose exec -T -u root spark-master python3 -m pip install --target /tmp/graphframes-client graphframes-py==0.12.3 matplotlib
-docker compose exec -T -u root -e PYTHONPATH=/tmp/graphframes-client spark-master \
+docker compose exec -T -u 185 -e PYTHONPATH=/tmp/graphframes-client spark-master \
   /opt/spark/bin/spark-submit --master spark://spark-master:7077 --conf spark.driver.host=spark-master \
   --conf spark.driver.bindAddress=0.0.0.0 --conf spark.cores.max=4 --conf spark.executor.memory=1g \
   --conf spark.jars.ivy=/tmp/ivy --conf spark.jars.ivySettings=/project/.github/ci/ivysettings.xml \
