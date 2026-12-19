@@ -17,7 +17,7 @@ delta_packages="$base_packages,io.delta:delta-spark_2.12:3.0.0"
 common_args=(--master spark://spark-master:7077 --bootstrap-servers kafka:9092 --lake s3a://lake --minio-endpoint http://minio:9000)
 
 docker compose config > preuves-docker/compose-config.yml
-docker compose build minio
+docker image inspect bigdata-minio:2023-10-25 >/dev/null 2>&1 || docker compose build minio
 docker compose up -d
 
 for attempt in {1..90}; do
@@ -29,6 +29,10 @@ for attempt in {1..90}; do
     break
   fi
   if [ "$attempt" -eq 90 ]; then echo 'Services non disponibles'; exit 1; fi
+  if docker compose ps --all --format json | jq -s -e 'flatten | any(.[]; .Service == "kafka" and .State == "exited")' >/dev/null; then
+    docker compose logs kafka
+    exit 1
+  fi
   sleep 3
 done
 

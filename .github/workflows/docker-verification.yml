@@ -20,6 +20,26 @@ jobs:
       - uses: actions/checkout@v4
       - name: Installer le client Kafka
         run: python -m pip install kafka-python
+      - name: Restaurer l’image MinIO compilée
+        id: minio-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/bigdata-minio.tar
+          key: minio-${{ runner.os }}-${{ hashFiles('Dockerfile.minio') }}
+      - name: Compiler ou charger MinIO
+        run: |
+          if [ -f /tmp/bigdata-minio.tar ]; then
+            docker load -i /tmp/bigdata-minio.tar
+          else
+            docker compose build minio
+            docker save bigdata-minio:2023-10-25 -o /tmp/bigdata-minio.tar
+          fi
+      - name: Conserver l’image MinIO
+        if: steps.minio-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/bigdata-minio.tar
+          key: ${{ steps.minio-cache.outputs.cache-primary-key }}
       - name: Vérifier les six parties dans Docker Compose
         run: bash .github/ci/verify-docker.sh
       - name: Récupérer les journaux des conteneurs
