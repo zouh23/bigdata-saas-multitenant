@@ -1,0 +1,152 @@
+services:
+  # =========================================================================
+  # 1. APACHE KAFKA (Mode KRaft - Pas besoin de Zookeeper)
+  # =========================================================================
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: kafka
+    hostname: kafka
+    ports:
+      - "9092:9092"
+      - "9094:9094"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: 'CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT'
+      KAFKA_ADVERTISED_LISTENERS: 'PLAINTEXT://kafka:9092,PLAINTEXT_HOST://127.0.0.1:9094'
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_PROCESS_ROLES: 'broker,controller'
+      KAFKA_CONTROLLER_QUORUM_VOTERS: '1@kafka:29093'
+      KAFKA_LISTENERS: 'PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:29093,PLAINTEXT_HOST://0.0.0.0:9094'
+      KAFKA_INTER_BROKER_LISTENER_NAME: 'PLAINTEXT'
+      KAFKA_CONTROLLER_LISTENER_NAMES: 'CONTROLLER'
+      KAFKA_LOG_DIRS: '/tmp/kraft-combined-logs'
+      CLUSTER_ID: 'MkU3OEVBNTcwNTJENDM2Qk'
+    volumes:
+      - kafka_data:/tmp/kraft-combined-logs
+    networks:
+      - bigdata-net
+
+  create-topic:
+    image: confluentinc/cp-kafka:7.5.0
+    depends_on:
+      - kafka
+    entrypoint: ["/bin/bash", "-ec"]
+    command:
+      - |
+        until kafka-topics --bootstrap-server kafka:9092 --list; do sleep 2; done
+        kafka-topics --bootstrap-server kafka:9092 --create --if-not-exists --topic orders --partitions 3 --replication-factor 1
+        kafka-topics --bootstrap-server kafka:9092 --describe --topic orders
+    networks:
+      - bigdata-net
+
+  # =========================================================================
+  # 2. APACHE SPARK (1 Master + 2 Workers Standalone)
+  # =========================================================================
+  spark-master:
+    image: spark:3.5.0-python3
+    container_name: spark-master
+    hostname: spark-master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master", "--host", "spark-master", "--port", "7077", "--webui-port", "8080"]
+    ports:
+      - "8080:8080"
+      - "7077:7077"
+      - "4040:4040"
+    volumes:
+      - .:/project
+    working_dir: /project
+    networks:
+      - bigdata-net
+
+  spark-worker-1:
+    image: spark:3.5.0-python3
+    container_name: spark-worker-1
+    depends_on:
+      - spark-master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "--cores", "2", "--memory", "2G", "--webui-port", "8081", "spark://spark-master:7077"]
+    ports:
+      - "8081:8081"
+    volumes:
+      - .:/project
+    working_dir: /project
+    networks:
+      - bigdata-net
+
+  spark-worker-2:
+    image: spark:3.5.0-python3
+    container_name: spark-worker-2
+    depends_on:
+      - spark-master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "--cores", "2", "--memory", "2G", "--webui-port", "8082", "spark://spark-master:7077"]
+    ports:
+      - "8082:8082"
+    volumes:
+      - .:/project
+    working_dir: /project
+    networks:
+      - bigdata-net
+
+  # =========================================================================
+  # 3. STOCKAGE OBJET MINIO (Compatible S3)
+  # =========================================================================
+  minio:
+    image: bigdata-minio:2023-10-25
+    build:
+      context: .
+      dockerfile: Dockerfile.minio
+    container_name: minio
+    hostname: minio
+    ports:
+      - "9000:9000"   # API S3
+      - "9001:9001"   # Console Web UI
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    command: ["minio", "server", "/data", "--console-address", ":9001"]
+    volumes:
+      - minio_data:/data
+    networks:
+      - bigdata-net
+
+  # =========================================================================
+  # 4. INITIALISATION DU BUCKET MINIO (mc client)
+  # =========================================================================
+  create-bucket:
+    image: bigdata-minio:2023-10-25
+    pull_policy: never
+    depends_on:
+      - minio
+    entrypoint: >
+      /bin/sh -c "
+      until mc alias set local http://minio:9000 minioadmin minioadmin; do sleep 2; done;
+      mc mb --ignore-existing local/lake;
+      "
+    networks:
+      - bigdata-net
+
+  # =========================================================================
+  # 5. JUPYTER NOTEBOOK / ENVIRONNEMENT PYSPARK
+  # =========================================================================
+  jupyter:
+    image: jupyter/pyspark-notebook:spark-3.5.0
+    container_name: jupyter
+    user: root
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+      - GRANT_SUDO=yes
+    ports:
+      - "8888:8888"
+    volumes:
+      - .:/home/jovyan/work
+    networks:
+      - bigdata-net
+
+networks:
+  bigdata-net:
+    driver: bridge
+
+volumes:
+  kafka_data:
+  minio_data:

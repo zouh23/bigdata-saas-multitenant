@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+lake/
+orders_history.jsonl
+preuves/
+preuves-docker/
+images/
+*.pdf
+.idea/
+*.jar
+*.class
+.env
