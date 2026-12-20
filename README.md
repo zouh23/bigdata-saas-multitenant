@@ -1,5 +1,7 @@
 # Projet Écosystème Big Data 2 : Plateforme Analytique SaaS Multi-Tenant
 
+**Livrables :** [rapport PDF](Rapport_Final_BigData_Mokadami_Mhamdi.pdf) · [guide de soutenance](Soutenance_BigData.md) · [workflow Docker](https://github.com/zouh23/bigdata-saas-multitenant/actions/workflows/docker-verification.yml)
+
 **École Marocaine des Sciences de l'Ingénieur (EMSI)**  
 **Niveau :** 5ème Année Ingénierie Informatique & Réseaux  
 **Auteurs :** Binôme de projet  

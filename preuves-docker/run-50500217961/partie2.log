@@ -1,0 +1,72 @@
+:: loading settings :: file = /project/.github/ci/ivysettings.xml
+================================================================================
+                PARTIE 2 : TRAITEMENT BATCH AVEC SPARKCORE (RDD)                
+================================================================================
+[*] Fichier d'entrée : lake/bronze/history/orders_history.jsonl
+[1] Nombre total de lignes lues dans le fichier brut : 50952
+[2] Nombre de commandes livrées (status == 'DELIVERED') : 36837
+
+--------------------------------------------------------------------------------
+ [3] CHIFFRE D'AFFAIRES TOTAL PAR VILLE (map + reduceByKey)
+--------------------------------------------------------------------------------
+Ville           | Chiffre d Affaires Total (MAD)
+--------------------------------------------------
+Tanger          |                   1375644.35 MAD
+Fes             |                   1371376.49 MAD
+Casablanca      |                   1368881.56 MAD
+Agadir          |                   1366247.63 MAD
+Marrakech       |                   1365129.74 MAD
+Rabat           |                   1363945.90 MAD
+
+--------------------------------------------------------------------------------
+ [4] PANIER MOYEN PAR VILLE EN UN SEUL PASSAGE (reduceByKey)
+--------------------------------------------------------------------------------
+Ville           |  CA Total (MAD) |    Nb Commandes |   Panier Moyen (MAD)
+---------------------------------------------------------------------------
+Tanger          |    1375644.35 MAD |            6157 |             223.43 MAD
+Fes             |    1371376.49 MAD |            6143 |             223.24 MAD
+Casablanca      |    1368881.56 MAD |            6091 |             224.74 MAD
+Agadir          |    1366247.63 MAD |            6117 |             223.35 MAD
+Marrakech       |    1365129.74 MAD |            6133 |             222.59 MAD
+Rabat           |    1363945.90 MAD |            6196 |             220.13 MAD
+
+--------------------------------------------------------------------------------
+ [5] TOP 5 DES RESTAURANTS PAR NOMBRE DE COMMANDES LIVRÉES (takeOrdered)
+--------------------------------------------------------------------------------
+Rang   | ID Restaurant   |    Nombre de Commandes Livrées
+------------------------------------------------------------
+1      | R-063           |                            214
+2      | R-088           |                            212
+3      | R-069           |                            209
+4      | R-134           |                            209
+5      | R-091           |                            209
+
+--------------------------------------------------------------------------------
+ [6] LINEAGE DU RDD (toDebugString)
+--------------------------------------------------------------------------------
+(2) PythonRDD[13] at collect at /project/partie2_rdd.py:83 []
+ |  MapPartitionsRDD[12] at mapPartitions at PythonRDD.scala:160 []
+ |  ShuffledRDD[11] at partitionBy at <unknown>:0 []
+ +-(2) PairwiseRDD[10] at reduceByKey at /project/partie2_rdd.py:80 []
+    |  PythonRDD[9] at reduceByKey at /project/partie2_rdd.py:80 []
+    |  lake/bronze/history/orders_history.jsonl MapPartitionsRDD[1] at textFile at <unknown>:0 []
+    |  lake/bronze/history/orders_history.jsonl HadoopRDD[0] at textFile at <unknown>:0 []
+
+--------------------------------------------------------------------------------
+ CLASSIFICATION DES OPÉRATIONS (TRANSFORMATIONS VS ACTIONS)
+--------------------------------------------------------------------------------
+
+    1. TRANSFORMATIONS (Évaluation paresseuse / Lazy - Construisent le DAG de dépendances) :
+       - sc.textFile()      : Crée un HadoopRDD à partir des blocs de stockage.
+       - rdd.map()          : Projection élément par élément (parsing JSON, extraction de tuples). Dépendance étroite (Narrow).
+       - rdd.filter()       : Filtrage des éléments selon un prédicat (status == 'DELIVERED'). Dépendance étroite (Narrow).
+       - rdd.reduceByKey()  : Agrégation distribuée par clé avec pré-agrégation côté mapper (combiner). Dépendance large (Wide) nécessitant un Shuffle.
+       - rdd.mapValues()    : Transformation appliquée uniquement sur la valeur sans changer la clé ni la partition. Dépendance étroite (Narrow).
+
+    2. ACTIONS (Évaluation immédiate / Eager - Déclenchent l'exécution des jobs sur le cluster) :
+       - rdd.count()        : Compte le nombre d'éléments dans le RDD.
+       - rdd.collect()      : Rapatrie l'ensemble des partitions résultantes vers la mémoire du Driver.
+       - rdd.takeOrdered(5) : Trie et retourne les 5 premiers éléments au Driver sans rapatrier tout le RDD.
+    
+[*] Temps total d'exécution Partie 2 (RDD) : 10.315 secondes
+
