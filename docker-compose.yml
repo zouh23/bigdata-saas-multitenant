@@ -54,6 +54,7 @@ services:
       - "8080:8080"
       - "7077:7077"
       - "4040:4040"
+      - "18080:18080"
     volumes:
       - .:/project
     working_dir: /project

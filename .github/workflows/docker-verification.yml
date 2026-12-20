@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Installer le client Kafka
-        run: python -m pip install kafka-python
+        run: python -m pip install kafka-python playwright
       - name: Restaurer l’image MinIO compilée
         id: minio-cache
         uses: actions/cache/restore@v4

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-mkdir -p preuves-docker lake/bronze/history lake/silver
+mkdir -p preuves-docker/spark-events lake/bronze/history lake/silver
 chmod -R a+rwX lake preuves-docker
 
 spark_submit() {
@@ -45,8 +45,11 @@ curl -fsS http://127.0.0.1:8888/api/status > preuves-docker/jupyter-status.json 
 spark_submit /project/partie1_cluster.py --master spark://spark-master:7077 | tee preuves-docker/partie1.log
 python producer.py --mode file --n 50000 --output orders_history.jsonl
 cp orders_history.jsonl lake/bronze/history/
-spark_submit /project/partie2_rdd.py | tee preuves-docker/partie2.log
-spark_submit /project/partie3_dataframe.py | tee preuves-docker/partie3.log
+event_args=(--conf spark.eventLog.enabled=true --conf spark.eventLog.dir=file:///project/preuves-docker/spark-events)
+spark_submit "${event_args[@]}" /project/partie2_rdd.py | tee preuves-docker/partie2.log
+spark_submit "${event_args[@]}" /project/partie3_dataframe.py | tee preuves-docker/partie3.log
+docker compose exec -d -T -u 185 -e SPARK_HISTORY_OPTS='-Dspark.history.fs.logDirectory=file:///project/preuves-docker/spark-events' spark-master /opt/spark/bin/spark-class org.apache.spark.deploy.history.HistoryServer
+python .github/ci/capture_spark_ui.py || echo 'Les journaux Spark restent disponibles si le navigateur échoue.'
 docker compose cp lake/bronze/history/orders_history.jsonl minio:/tmp/orders_history.jsonl
 docker compose cp lake/silver/orders_history minio:/tmp/orders_history
 docker compose exec -T minio mc cp /tmp/orders_history.jsonl local/lake/bronze/history/orders_history.jsonl
@@ -69,7 +72,7 @@ assert data['silver_duplicates'] == data['keys_missing_from_silver'] == data['ke
 Path('preuves-docker/silver-verification.json').write_text(json.dumps(data, indent=2))
 PY
 
-docker compose exec -T -u root spark-master python3 -m pip install --target /tmp/graphframes-client graphframes-py==0.12.3 matplotlib
+docker compose exec -T -u root spark-master python3 -m pip install --target /tmp/graphframes-client graphframes-py==0.12.3 matplotlib typing_extensions
 docker compose exec -T -u 185 -e PYTHONPATH=/tmp/graphframes-client spark-master \
   /opt/spark/bin/spark-submit --master spark://spark-master:7077 --conf spark.driver.host=spark-master \
   --conf spark.driver.bindAddress=0.0.0.0 --conf spark.cores.max=4 --conf spark.executor.memory=1g \
