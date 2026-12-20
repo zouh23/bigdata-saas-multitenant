@@ -1,0 +1,298 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+WARNING: package sun.security.action not in java.base
+:: loading settings :: file = C:\Users\zouhair\AppData\Local\Temp\bigdata-partie4-kafka\ivysettings.xml
+:: loading settings :: url = jar:file:/C:/Users/zouhair/AppData/Local/Programs/Python/Python313/Lib/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: C:\Users\zouhair\.ivy2.5.2\cache
+The jars for the packages stored in: C:\Users\zouhair\.ivy2.5.2\jars
+org.apache.spark#spark-sql-kafka-0-10_2.13 added as a dependency
+org.apache.hadoop#hadoop-aws added as a dependency
+io.delta#delta-spark_4.3_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-c5b20c83-f194-4066-99f8-8a31b234495a;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.13;4.3.0 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.3.0 in central
+	found org.apache.kafka#kafka-clients;3.9.2 in central
+	found at.yawk.lz4#lz4-java;1.11.0 in central
+	found org.xerial.snappy#snappy-java;1.1.10.8 in central
+	found org.slf4j#slf4j-api;2.0.17 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.5.0 in central
+	found org.apache.hadoop#hadoop-client-api;3.5.0 in central
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 in central
+	found org.apache.commons#commons-pool2;2.13.1 in central
+	found org.apache.hadoop#hadoop-aws;3.5.0 in central
+	found software.amazon.awssdk#bundle;2.35.4 in central
+	found software.amazon.s3.analyticsaccelerator#analyticsaccelerator-s3;1.3.1 in central
+	found org.wildfly.openssl#wildfly-openssl;2.2.5.Final in central
+	found io.delta#delta-spark_4.3_2.13;4.5.0 in central
+	found io.delta#delta-storage;4.5.0 in central
+	found io.unitycatalog#unitycatalog-client;0.8.0 in central
+	found com.google.code.findbugs#jsr305;3.0.2 in central
+	found io.unitycatalog#unitycatalog-hadoop;0.8.0 in central
+	found io.delta#delta-kernel-api;4.5.0 in central
+	found org.roaringbitmap#RoaringBitmap;0.9.25 in central
+	found com.fasterxml.jackson.core#jackson-databind;2.13.5 in central
+	found com.fasterxml.jackson.core#jackson-annotations;2.13.5 in central
+	found com.fasterxml.jackson.core#jackson-core;2.13.5 in central
+	found com.fasterxml.jackson.datatype#jackson-datatype-jdk8;2.13.5 in central
+	found org.roaringbitmap#shims;0.9.25 in central
+	found io.delta#delta-kernel-defaults;4.5.0 in central
+	found com.fasterxml.jackson.core#jackson-databind;2.15.4 in central
+	found com.fasterxml.jackson.core#jackson-annotations;2.15.4 in central
+	found com.fasterxml.jackson.core#jackson-core;2.15.4 in central
+	found com.fasterxml.jackson.datatype#jackson-datatype-jdk8;2.15.4 in central
+	found org.apache.parquet#parquet-hadoop;1.16.0 in central
+	found org.apache.parquet#parquet-column;1.16.0 in central
+	found org.apache.parquet#parquet-common;1.16.0 in central
+	found org.apache.parquet#parquet-format-structures;1.16.0 in central
+	found javax.annotation#javax.annotation-api;1.3.2 in central
+	found org.apache.parquet#parquet-encoding;1.16.0 in central
+	found org.locationtech.jts#jts-core;1.20.0 in central
+	found io.airlift#aircompressor;2.0.2 in central
+	found commons-pool#commons-pool;1.6 in central
+	found com.github.luben#zstd-jni;1.5.7-3 in central
+	found org.apache.parquet#parquet-jackson;1.16.0 in central
+	found io.delta#delta-kernel-unitycatalog;4.5.0 in central
+:: resolution report :: resolve 1235ms :: artifacts dl 73ms
+	:: evicted modules:
+	com.google.code.findbugs#jsr305;3.0.0 by [com.google.code.findbugs#jsr305;3.0.2] in [default]
+	org.slf4j#slf4j-api;2.0.13 by [org.slf4j#slf4j-api;1.7.36] in [default]
+	org.slf4j#slf4j-api;1.7.36 by [org.slf4j#slf4j-api;1.7.33] in [default]
+	com.fasterxml.jackson.core#jackson-databind;2.13.5 by [com.fasterxml.jackson.core#jackson-databind;2.15.4] in [default]
+	com.fasterxml.jackson.core#jackson-annotations;2.13.5 by [com.fasterxml.jackson.core#jackson-annotations;2.15.4] in [default]
+	com.fasterxml.jackson.core#jackson-core;2.13.5 by [com.fasterxml.jackson.core#jackson-core;2.15.4] in [default]
+	com.fasterxml.jackson.datatype#jackson-datatype-jdk8;2.13.5 by [com.fasterxml.jackson.datatype#jackson-datatype-jdk8;2.15.4] in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.4.2 by [org.apache.hadoop#hadoop-client-runtime;3.5.0] in [default]
+	org.slf4j#slf4j-api;1.7.33 by [org.slf4j#slf4j-api;2.0.17] in [default]
+	org.xerial.snappy#snappy-java;1.1.10.7 by [org.xerial.snappy#snappy-java;1.1.10.8] in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   49  |   0   |   0   |   10  ||   39  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-c5b20c83-f194-4066-99f8-8a31b234495a
+	confs: [default]
+	0 artifacts copied, 39 already retrieved (0kB/33ms)
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/18 23:03:00 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+26/12/18 23:03:25 ERROR Inbox: Ignoring error
+java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
+	at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:729)
+	at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:152)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:104)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:216)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:101)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:76)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:42)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+26/12/18 23:03:25 WARN Executor: Issue communicating with driver in heartbeater
+org.apache.spark.SparkException: Exception thrown in awaitResult: 
+	at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:70)
+	at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:44)
+	at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:359)
+	at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75)
+	at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:101)
+	at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:85)
+	at org.apache.spark.storage.BlockManagerMaster.registerBlockManager(BlockManagerMaster.scala:85)
+	at org.apache.spark.storage.BlockManager.reregister(BlockManager.scala:841)
+	at org.apache.spark.executor.Executor.reportHeartBeat(Executor.scala:1568)
+	at org.apache.spark.executor.Executor.$anonfun$heartbeater$1(Executor.scala:484)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1963)
+	at org.apache.spark.Heartbeater$$anon$1.run(Heartbeater.scala:46)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java:369)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:310)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
+	at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:729)
+	at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:152)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:104)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:216)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:101)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:76)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:42)
+	... 3 more
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                [Stage 1:>                                                          (0 + 2) / 2]                                                                                [Stage 4:>                                                          (0 + 2) / 2]                                                                                [Stage 10:>                                                         (0 + 2) / 3][Stage 10:======================================>                   (2 + 1) / 3]                                                                                [Stage 13:>                                                         (0 + 2) / 3][Stage 13:===================>                                      (1 + 2) / 3][Stage 13:======================================>                   (2 + 1) / 3]                                                                                [Stage 19:>                                                         (0 + 2) / 2]                                                                                [Stage 22:>                                                         (0 + 2) / 3][Stage 22:======================================>                   (2 + 1) / 3]                                                                                [Stage 26:>                                                         (0 + 2) / 3][Stage 26:======================================>                   (2 + 1) / 3]                                                                                VERIFICATION_SILVER {"silver_rows": 3161, "silver_distinct_keys": 3161, "silver_duplicates": 0, "kafka_rows": 3221, "kafka_distinct_keys": 3161, "keys_missing_from_silver": 0, "keys_only_in_silver": 0}
+26/12/18 23:04:00 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[Stage 36:>                                                        (0 + 2) / 50][Stage 36:==>                                                      (2 + 2) / 50][Stage 36:====>                                                    (4 + 2) / 50][Stage 36:======>                                                  (6 + 2) / 50][Stage 36:=========>                                               (8 + 2) / 50][Stage 36:===========>                                            (10 + 2) / 50][Stage 36:=============>                                          (12 + 2) / 50][Stage 36:===============>                                        (14 + 2) / 50][Stage 36:=================>                                      (16 + 2) / 50][Stage 36:======================>                                 (20 + 2) / 50][Stage 36:========================>                               (22 + 2) / 50][Stage 36:=============================>                          (26 + 2) / 50][Stage 36:===============================>                        (28 + 2) / 50][Stage 36:===================================>                    (32 + 2) / 50][Stage 36:========================================>               (36 + 2) / 50][Stage 36:============================================>           (40 + 2) / 50][Stage 36:=================================================>      (44 + 2) / 50][Stage 36:=====================================================>  (48 + 2) / 50]                                                                                +----------+-------------------+-------------------+------------+--------+
+|city      |window_start       |window_end         |nb_commandes|ca_mad  |
++----------+-------------------+-------------------+------------+--------+
+|Agadir    |2026-12-18 21:20:00|2026-12-18 21:30:00|4           |147.79  |
+|Casablanca|2026-12-18 21:20:00|2026-12-18 21:30:00|5           |728.41  |
+|Fes       |2026-12-18 21:20:00|2026-12-18 21:30:00|3           |263.45  |
+|Marrakech |2026-12-18 21:20:00|2026-12-18 21:30:00|2           |0.00    |
+|Rabat     |2026-12-18 21:20:00|2026-12-18 21:30:00|4           |795.58  |
+|Agadir    |2026-12-18 21:30:00|2026-12-18 21:40:00|96          |14736.51|
+|Casablanca|2026-12-18 21:30:00|2026-12-18 21:40:00|86          |13896.57|
+|Fes       |2026-12-18 21:30:00|2026-12-18 21:40:00|91          |13430.83|
+|Marrakech |2026-12-18 21:30:00|2026-12-18 21:40:00|107         |18442.74|
+|Rabat     |2026-12-18 21:30:00|2026-12-18 21:40:00|93          |15663.30|
+|Tanger    |2026-12-18 21:30:00|2026-12-18 21:40:00|111         |17459.29|
+|Agadir    |2026-12-18 21:40:00|2026-12-18 21:50:00|34          |6160.31 |
+|Casablanca|2026-12-18 21:40:00|2026-12-18 21:50:00|47          |6907.22 |
+|Fes       |2026-12-18 21:40:00|2026-12-18 21:50:00|37          |6019.88 |
+|Marrakech |2026-12-18 21:40:00|2026-12-18 21:50:00|64          |12080.46|
+|Rabat     |2026-12-18 21:40:00|2026-12-18 21:50:00|49          |6872.63 |
+|Tanger    |2026-12-18 21:40:00|2026-12-18 21:50:00|39          |5461.10 |
++----------+-------------------+-------------------+------------+--------+
+
++-------+-------------------+----------------+---------------------------------------------------------------------------------------+
+|version|timestamp          |operation       |operationMetrics                                                                       |
++-------+-------------------+----------------+---------------------------------------------------------------------------------------+
+|1      |2026-12-18 22:02:11|STREAMING UPDATE|{numRemovedFiles -> 0, numAddedFiles -> 4, numOutputRows -> 17, numOutputBytes -> 6615}|
+|0      |2026-12-18 22:02:08|STREAMING UPDATE|{numRemovedFiles -> 0, numAddedFiles -> 0, numOutputRows -> 0, numOutputBytes -> 688}  |
++-------+-------------------+----------------+---------------------------------------------------------------------------------------+
+
+kpi_cancellation_10min
++----------+-------------------+-------------------+------------+-----------+-------------------+
+|city      |window_start       |window_end         |nb_commandes|nb_annulees|taux_annulation_pct|
++----------+-------------------+-------------------+------------+-----------+-------------------+
+|Casablanca|2026-12-18 21:25:00|2026-12-18 21:35:00|5           |1          |20.0               |
+|Marrakech |2026-12-18 21:30:00|2026-12-18 21:40:00|107         |8          |7.48               |
+|Fes       |2026-12-18 21:20:00|2026-12-18 21:30:00|3           |0          |0.0                |
+|Tanger    |2026-12-18 21:35:00|2026-12-18 21:45:00|112         |12         |10.71              |
+|Rabat     |2026-12-18 21:25:00|2026-12-18 21:35:00|2           |0          |0.0                |
+|Casablanca|2026-12-18 21:35:00|2026-12-18 21:45:00|86          |6          |6.98               |
+|Rabat     |2026-12-18 21:35:00|2026-12-18 21:45:00|96          |3          |3.13               |
+|Rabat     |2026-12-18 21:15:00|2026-12-18 21:25:00|2           |0          |0.0                |
+|Agadir    |2026-12-18 21:35:00|2026-12-18 21:45:00|92          |7          |7.61               |
+|Tanger    |2026-12-18 21:40:00|2026-12-18 21:50:00|39          |7          |17.95              |
+|Agadir    |2026-12-18 21:15:00|2026-12-18 21:25:00|1           |0          |0.0                |
+|Fes       |2026-12-18 21:30:00|2026-12-18 21:40:00|91          |9          |9.89               |
+|Marrakech |2026-12-18 21:40:00|2026-12-18 21:50:00|64          |6          |9.38               |
+|Tanger    |2026-12-18 21:25:00|2026-12-18 21:35:00|2           |0          |0.0                |
+|Rabat     |2026-12-18 21:40:00|2026-12-18 21:50:00|49          |5          |10.2               |
+|Casablanca|2026-12-18 21:30:00|2026-12-18 21:40:00|86          |6          |6.98               |
+|Marrakech |2026-12-18 21:20:00|2026-12-18 21:30:00|2           |0          |0.0                |
+|Marrakech |2026-12-18 21:15:00|2026-12-18 21:25:00|2           |0          |0.0                |
+|Fes       |2026-12-18 21:35:00|2026-12-18 21:45:00|92          |9          |9.78               |
+|Agadir    |2026-12-18 21:40:00|2026-12-18 21:50:00|34          |2          |5.88               |
++----------+-------------------+-------------------+------------+-----------+-------------------+
+only showing top 20 rows
+courier_sessions
++----------+-------------------+-------------------+-------------+-------------------+----------------------+-----------------------+
+|courier_id|session_start      |session_end        |nb_evenements|derniere_activite  |duree_session_secondes|duree_activite_secondes|
++----------+-------------------+-------------------+-------------+-------------------+----------------------+-----------------------+
+|L-RAB-17  |2026-12-18 21:36:38|2026-12-18 21:41:39|2            |2026-12-18 21:36:39|301                   |1                      |
+|L-RAB-06  |2026-12-18 21:21:21|2026-12-18 21:26:21|1            |2026-12-18 21:21:21|300                   |0                      |
+|L-CAS-04  |2026-12-18 21:36:43|2026-12-18 21:41:51|3            |2026-12-18 21:36:51|308                   |8                      |
+|L-TAN-16  |2026-12-18 21:35:21|2026-12-18 21:41:39|6            |2026-12-18 21:36:39|378                   |78                     |
+|L-CAS-26  |2026-12-18 21:22:31|2026-12-18 21:30:05|2            |2026-12-18 21:25:05|454                   |154                    |
+|L-TAN-04  |2026-12-18 21:35:23|2026-12-18 21:41:46|4            |2026-12-18 21:36:46|383                   |83                     |
+|L-AGA-19  |2026-12-18 21:35:21|2026-12-18 21:41:55|5            |2026-12-18 21:36:55|394                   |94                     |
+|L-MAR-02  |2026-12-18 21:35:29|2026-12-18 21:41:47|4            |2026-12-18 21:36:47|378                   |78                     |
+|L-CAS-13  |2026-12-18 21:36:38|2026-12-18 21:41:39|2            |2026-12-18 21:36:39|301                   |1                      |
+|L-RAB-10  |2026-12-18 21:44:16|2026-12-18 21:49:16|1            |2026-12-18 21:44:16|300                   |0                      |
+|L-RAB-25  |2026-12-18 21:36:42|2026-12-18 21:41:42|1            |2026-12-18 21:36:42|300                   |0                      |
+|L-CAS-21  |2026-12-18 21:35:24|2026-12-18 21:41:48|3            |2026-12-18 21:36:48|384                   |84                     |
+|L-MAR-29  |2026-12-18 21:36:44|2026-12-18 21:41:44|1            |2026-12-18 21:36:44|300                   |0                      |
+|L-CAS-03  |2026-12-18 21:36:47|2026-12-18 21:41:47|1            |2026-12-18 21:36:47|300                   |0                      |
+|L-AGA-01  |2026-12-18 21:35:33|2026-12-18 21:40:33|1            |2026-12-18 21:35:33|300                   |0                      |
+|L-CAS-26  |2026-12-18 21:35:32|2026-12-18 21:40:32|1            |2026-12-18 21:35:32|300                   |0                      |
+|L-FES-18  |2026-12-18 21:36:47|2026-12-18 21:41:48|2            |2026-12-18 21:36:48|301                   |1                      |
+|L-TAN-26  |2026-12-18 21:35:27|2026-12-18 21:41:57|5            |2026-12-18 21:36:57|390                   |90                     |
+|L-CAS-29  |2026-12-18 21:44:41|2026-12-18 21:49:41|1            |2026-12-18 21:44:41|300                   |0                      |
+|L-CAS-24  |2026-12-18 21:33:44|2026-12-18 21:41:57|2            |2026-12-18 21:36:57|493                   |193                    |
++----------+-------------------+-------------------+-------------+-------------------+----------------------+-----------------------+
+only showing top 20 rows
+26/12/18 23:04:08 WARN SparkEnv: Exception while deleting Spark temp dir: C:\Users\zouhair\AppData\Local\Temp\spark-873c0c28-bf82-42b5-9acc-d7ec648a709c\userFiles-2d79a523-7753-430b-8ac0-02a03033140a
+java.io.IOException: Failed to delete: C:\Users\zouhair\AppData\Local\Temp\spark-873c0c28-bf82-42b5-9acc-d7ec648a709c\userFiles-2d79a523-7753-430b-8ac0-02a03033140a\software.amazon.s3.analyticsaccelerator_analyticsaccelerator-s3-1.3.1.jar
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:310)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:279)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:293)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:279)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:250)
+	at org.apache.spark.util.SparkFileUtils.deleteRecursively(SparkFileUtils.scala:173)
+	at org.apache.spark.util.SparkFileUtils.deleteRecursively$(SparkFileUtils.scala:172)
+	at org.apache.spark.util.Utils$.deleteRecursively(Utils.scala:1062)
+	at org.apache.spark.SparkEnv.stop(SparkEnv.scala:299)
+	at org.apache.spark.SparkContext.$anonfun$stop$25(SparkContext.scala:2409)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1314)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2409)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2311)
+	at org.apache.spark.api.java.JavaSparkContext.stop(JavaSparkContext.scala:552)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+26/12/18 23:04:09 ERROR ShutdownHookManager: Exception while deleting Spark temp dir: C:\Users\zouhair\AppData\Local\Temp\spark-873c0c28-bf82-42b5-9acc-d7ec648a709c\userFiles-2d79a523-7753-430b-8ac0-02a03033140a
+java.io.IOException: Failed to delete: C:\Users\zouhair\AppData\Local\Temp\spark-873c0c28-bf82-42b5-9acc-d7ec648a709c\userFiles-2d79a523-7753-430b-8ac0-02a03033140a\software.amazon.s3.analyticsaccelerator_analyticsaccelerator-s3-1.3.1.jar
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:310)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:279)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:293)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:279)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:250)
+	at org.apache.spark.util.SparkFileUtils.deleteRecursively(SparkFileUtils.scala:173)
+	at org.apache.spark.util.SparkFileUtils.deleteRecursively$(SparkFileUtils.scala:172)
+	at org.apache.spark.util.Utils$.deleteRecursively(Utils.scala:1062)
+	at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4(ShutdownHookManager.scala:70)
+	at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4$adapted(ShutdownHookManager.scala:67)
+	at scala.collection.ArrayOps$.foreach$extension(ArrayOps.scala:1324)
+	at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$2(ShutdownHookManager.scala:67)
+	at org.apache.spark.util.SparkShutdownHook.run(ShutdownHookManager.scala:231)
+	at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$2(ShutdownHookManager.scala:205)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1963)
+	at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$1(ShutdownHookManager.scala:205)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.util.Try$.apply(Try.scala:217)
+	at org.apache.spark.util.SparkShutdownHookManager.runAll(ShutdownHookManager.scala:205)
+	at org.apache.spark.util.SparkShutdownHookManager$$anon$2.run(ShutdownHookManager.scala:184)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+26/12/18 23:04:09 ERROR ShutdownHookManager: Exception while deleting Spark temp dir: C:\Users\zouhair\AppData\Local\Temp\spark-873c0c28-bf82-42b5-9acc-d7ec648a709c
+java.io.IOException: Failed to delete: C:\Users\zouhair\AppData\Local\Temp\spark-873c0c28-bf82-42b5-9acc-d7ec648a709c\userFiles-2d79a523-7753-430b-8ac0-02a03033140a\software.amazon.s3.analyticsaccelerator_analyticsaccelerator-s3-1.3.1.jar
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:310)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:279)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:293)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:279)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:293)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:279)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:250)
+	at org.apache.spark.util.SparkFileUtils.deleteRecursively(SparkFileUtils.scala:173)
+	at org.apache.spark.util.SparkFileUtils.deleteRecursively$(SparkFileUtils.scala:172)
+	at org.apache.spark.util.Utils$.deleteRecursively(Utils.scala:1062)
+	at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4(ShutdownHookManager.scala:70)
+	at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4$adapted(ShutdownHookManager.scala:67)
+	at scala.collection.ArrayOps$.foreach$extension(ArrayOps.scala:1324)
+	at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$2(ShutdownHookManager.scala:67)
+	at org.apache.spark.util.SparkShutdownHook.run(ShutdownHookManager.scala:231)
+	at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$2(ShutdownHookManager.scala:205)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1963)
+	at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$1(ShutdownHookManager.scala:205)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.util.Try$.apply(Try.scala:217)
+	at org.apache.spark.util.SparkShutdownHookManager.runAll(ShutdownHookManager.scala:205)
+	at org.apache.spark.util.SparkShutdownHookManager$$anon$2.run(ShutdownHookManager.scala:184)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Opération réussie : le processus de PID 32748 (processus enfant de PID 34304) a été
+arrêté.
+Opération réussie : le processus de PID 34304 (processus enfant de PID 34264) a été
+arrêté.
+Opération réussie : le processus de PID 34264 (processus enfant de PID 32448) a été
+arrêté.

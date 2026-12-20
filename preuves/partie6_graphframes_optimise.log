@@ -1,0 +1,181 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+WARNING: package sun.security.action not in java.base
+:: loading settings :: file = C:\Users\zouhair\AppData\Local\Temp\bigdata-partie4-kafka\ivysettings.xml
+:: loading settings :: url = jar:file:/C:/Users/zouhair/AppData/Local/Programs/Python/Python313/Lib/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: C:\Users\zouhair\.ivy2.5.2\cache
+The jars for the packages stored in: C:\Users\zouhair\.ivy2.5.2\jars
+io.graphframes#graphframes-spark4_2.13 added as a dependency
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-cf9c6b90-e4a8-4b50-b0d4-456b31264ff1;1.0
+	confs: [default]
+	found io.graphframes#graphframes-spark4_2.13;0.12.3 in central
+	found io.graphframes#graphframes-graphx-spark4_2.13;0.12.3 in central
+	found org.apache.datasketches#datasketches-java;6.2.0 in central
+	found org.apache.datasketches#datasketches-memory;3.0.2 in central
+	found org.apache.hadoop#hadoop-aws;3.5.0 in central
+	found software.amazon.awssdk#bundle;2.35.4 in central
+	found software.amazon.s3.analyticsaccelerator#analyticsaccelerator-s3;1.3.1 in central
+	found org.wildfly.openssl#wildfly-openssl;2.2.5.Final in central
+:: resolution report :: resolve 602ms :: artifacts dl 18ms
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   8   |   0   |   0   |   0   ||   8   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-cf9c6b90-e4a8-4b50-b0d4-456b31264ff1
+	confs: [default]
+	0 artifacts copied, 8 already retrieved (0kB/146ms)
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/18 23:05:23 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+[Stage 0:>                                                          (0 + 2) / 2][Stage 0:=============================>                             (1 + 1) / 2]                                                                                [Stage 1:>                                                          (0 + 2) / 2][Stage 1:=============================>                             (1 + 1) / 2]                                                                                Relations inter-tenant rejetées : 1
++----------------+----------------+----------+----------+------------+----------+
+|src             |dst             |src_tenant|dst_tenant|relationship|authorised|
++----------------+----------------+----------+----------+------------+----------+
+|tenant_a:user:01|tenant_b:role:00|tenant_a  |tenant_b  |HAS_ROLE    |false     |
++----------------+----------------+----------+----------+------------+----------+
+
++---------+--------+-----+------+
+|tenant_id|vertices|edges|motifs|
++---------+--------+-----+------+
+|tenant_a |38      |46   |84    |
+|tenant_b |38      |49   |100   |
+|tenant_c |38      |43   |75    |
++---------+--------+-----+------+
+
++---------+----------------+----------------+--------------------+
+|tenant_id|user_id         |role_id         |resource_id         |
++---------+----------------+----------------+--------------------+
+|tenant_a |tenant_a:user:00|tenant_a:role:00|tenant_a:resource:06|
+|tenant_a |tenant_a:user:00|tenant_a:role:00|tenant_a:resource:08|
+|tenant_a |tenant_a:user:00|tenant_a:role:00|tenant_a:resource:10|
+|tenant_a |tenant_a:user:00|tenant_a:role:01|tenant_a:resource:04|
+|tenant_a |tenant_a:user:00|tenant_a:role:01|tenant_a:resource:07|
+|tenant_a |tenant_a:user:00|tenant_a:role:01|tenant_a:resource:03|
+|tenant_a |tenant_a:user:00|tenant_a:role:02|tenant_a:resource:06|
+|tenant_a |tenant_a:user:00|tenant_a:role:02|tenant_a:resource:02|
+|tenant_a |tenant_a:user:00|tenant_a:role:02|tenant_a:resource:00|
+|tenant_a |tenant_a:user:00|tenant_a:role:03|tenant_a:resource:02|
++---------+----------------+----------------+--------------------+
+only showing top 10 rows
++----------------+---------+---------+----+-------+--------+---------+------+
+|id              |vertex_id|tenant_id|type|label  |inDegree|outDegree|degree|
++----------------+---------+---------+----+-------+--------+---------+------+
+|tenant_a:role:00|1100     |tenant_a |role|role_00|7       |3        |10    |
+|tenant_b:role:00|2100     |tenant_b |role|role_00|6       |4        |10    |
+|tenant_a:role:01|1101     |tenant_a |role|role_01|6       |3        |9     |
+|tenant_a:role:05|1105     |tenant_a |role|role_05|6       |3        |9     |
+|tenant_b:role:02|2102     |tenant_b |role|role_02|5       |4        |9     |
+|tenant_b:role:04|2104     |tenant_b |role|role_04|5       |4        |9     |
+|tenant_c:role:01|3101     |tenant_c |role|role_01|6       |3        |9     |
+|tenant_c:role:02|3102     |tenant_c |role|role_02|6       |3        |9     |
+|tenant_a:role:04|1104     |tenant_a |role|role_04|5       |3        |8     |
+|tenant_b:role:05|2105     |tenant_b |role|role_05|4       |4        |8     |
++----------------+---------+---------+----+-------+--------+---------+------+
+only showing top 10 rows
++---------+------------------------------------+-------------------------+-----+---------+--------------------------------------------------+
+|tenant_id|entity_id                           |rule                     |value|threshold|reason                                            |
++---------+------------------------------------+-------------------------+-----+---------+--------------------------------------------------+
+|tenant_a |tenant_a:user:00                    |roles_excessifs          |5    |4        |Utilisateur possédant au moins 4 rôles            |
+|tenant_b |tenant_b:resource:00                |ressource_tres_accessible|6    |4        |Ressource accessible via au moins 4 rôles         |
+|tenant_c |tenant_c:resource:09                |ressource_tres_accessible|4    |4        |Ressource accessible via au moins 4 rôles         |
+|tenant_a |tenant_a:user:00                    |concentration_acces      |10   |9        |Au moins 9 ressources accessibles                 |
+|tenant_a |tenant_a:user:01 -> tenant_b:role:00|relation_inter_tenant    |1    |1        |Relation non autorisée exclue du graphe analytique|
++---------+------------------------------------+-------------------------+-----+---------+--------------------------------------------------+
+
+Temps GraphFrames (analyses et exports) : 4.901 s
+26/12/18 23:06:20 WARN SparkEnv: Exception while deleting Spark temp dir: C:\Users\zouhair\AppData\Local\Temp\spark-67e5f2f0-f977-4979-9c34-a2ed16a8e21a\userFiles-8a69915e-d4a2-44b4-b4e3-8f066e396681
+java.io.IOException: Failed to delete: C:\Users\zouhair\AppData\Local\Temp\spark-67e5f2f0-f977-4979-9c34-a2ed16a8e21a\userFiles-8a69915e-d4a2-44b4-b4e3-8f066e396681\software.amazon.s3.analyticsaccelerator_analyticsaccelerator-s3-1.3.1.jar
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:310)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:279)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:293)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:279)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:250)
+	at org.apache.spark.util.SparkFileUtils.deleteRecursively(SparkFileUtils.scala:173)
+	at org.apache.spark.util.SparkFileUtils.deleteRecursively$(SparkFileUtils.scala:172)
+	at org.apache.spark.util.Utils$.deleteRecursively(Utils.scala:1062)
+	at org.apache.spark.SparkEnv.stop(SparkEnv.scala:299)
+	at org.apache.spark.SparkContext.$anonfun$stop$25(SparkContext.scala:2409)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1314)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2409)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2311)
+	at org.apache.spark.api.java.JavaSparkContext.stop(JavaSparkContext.scala:552)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+26/12/18 23:06:20 ERROR ShutdownHookManager: Exception while deleting Spark temp dir: C:\Users\zouhair\AppData\Local\Temp\spark-67e5f2f0-f977-4979-9c34-a2ed16a8e21a\userFiles-8a69915e-d4a2-44b4-b4e3-8f066e396681
+java.io.IOException: Failed to delete: C:\Users\zouhair\AppData\Local\Temp\spark-67e5f2f0-f977-4979-9c34-a2ed16a8e21a\userFiles-8a69915e-d4a2-44b4-b4e3-8f066e396681\software.amazon.s3.analyticsaccelerator_analyticsaccelerator-s3-1.3.1.jar
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:310)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:279)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:293)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:279)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:250)
+	at org.apache.spark.util.SparkFileUtils.deleteRecursively(SparkFileUtils.scala:173)
+	at org.apache.spark.util.SparkFileUtils.deleteRecursively$(SparkFileUtils.scala:172)
+	at org.apache.spark.util.Utils$.deleteRecursively(Utils.scala:1062)
+	at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4(ShutdownHookManager.scala:70)
+	at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4$adapted(ShutdownHookManager.scala:67)
+	at scala.collection.ArrayOps$.foreach$extension(ArrayOps.scala:1324)
+	at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$2(ShutdownHookManager.scala:67)
+	at org.apache.spark.util.SparkShutdownHook.run(ShutdownHookManager.scala:231)
+	at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$2(ShutdownHookManager.scala:205)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1963)
+	at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$1(ShutdownHookManager.scala:205)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.util.Try$.apply(Try.scala:217)
+	at org.apache.spark.util.SparkShutdownHookManager.runAll(ShutdownHookManager.scala:205)
+	at org.apache.spark.util.SparkShutdownHookManager$$anon$2.run(ShutdownHookManager.scala:184)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+26/12/18 23:06:20 ERROR ShutdownHookManager: Exception while deleting Spark temp dir: C:\Users\zouhair\AppData\Local\Temp\spark-67e5f2f0-f977-4979-9c34-a2ed16a8e21a
+java.io.IOException: Failed to delete: C:\Users\zouhair\AppData\Local\Temp\spark-67e5f2f0-f977-4979-9c34-a2ed16a8e21a\userFiles-8a69915e-d4a2-44b4-b4e3-8f066e396681\software.amazon.s3.analyticsaccelerator_analyticsaccelerator-s3-1.3.1.jar
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:310)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:279)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:293)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:279)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:293)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:279)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:250)
+	at org.apache.spark.util.SparkFileUtils.deleteRecursively(SparkFileUtils.scala:173)
+	at org.apache.spark.util.SparkFileUtils.deleteRecursively$(SparkFileUtils.scala:172)
+	at org.apache.spark.util.Utils$.deleteRecursively(Utils.scala:1062)
+	at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4(ShutdownHookManager.scala:70)
+	at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4$adapted(ShutdownHookManager.scala:67)
+	at scala.collection.ArrayOps$.foreach$extension(ArrayOps.scala:1324)
+	at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$2(ShutdownHookManager.scala:67)
+	at org.apache.spark.util.SparkShutdownHook.run(ShutdownHookManager.scala:231)
+	at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$2(ShutdownHookManager.scala:205)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1963)
+	at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$1(ShutdownHookManager.scala:205)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.util.Try$.apply(Try.scala:217)
+	at org.apache.spark.util.SparkShutdownHookManager.runAll(ShutdownHookManager.scala:205)
+	at org.apache.spark.util.SparkShutdownHookManager$$anon$2.run(ShutdownHookManager.scala:184)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Opération réussie : le processus de PID 25540 (processus enfant de PID 14540) a été
+arrêté.
+Opération réussie : le processus de PID 14540 (processus enfant de PID 23972) a été
+arrêté.
+Opération réussie : le processus de PID 23972 (processus enfant de PID 33664) a été
+arrêté.

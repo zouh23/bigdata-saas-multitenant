@@ -1,0 +1,28 @@
+{
+  "bronze_messages": 3221,
+  "silver_rows": 3161,
+  "silver_distinct_keys": 3161,
+  "bronze_unique_keys": 3161,
+  "missing_keys": 0,
+  "extra_keys": 0,
+  "delta_versions": [
+    0,
+    1
+  ],
+  "tumbling_rows": 17,
+  "sliding_rows": 33,
+  "session_rows": 197,
+  "graph_vertices": 114,
+  "graph_valid_edges": 138,
+  "graph_motifs": 259,
+  "graph_alerts": 5,
+  "inter_tenant_edges_in_clean_graph": 0,
+  "matched_degrees": 114,
+  "degree_mismatches": 0,
+  "comparison_rows": 114,
+  "components_by_tenant": {
+    "tenant_a": 3,
+    "tenant_b": 2,
+    "tenant_c": 3
+  }
+}

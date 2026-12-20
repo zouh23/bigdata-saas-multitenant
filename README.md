@@ -238,6 +238,14 @@ $MinioBase = Join-Path $env:TEMP 'bigdata-minio'
 
 Docker Desktop 4.103.0 (CLI 29.10.2, Compose 5.8.1) et WSL 3.0.5 ont été installés le 18/12/2026. La commande `docker compose config --quiet` a validé le fichier Compose. Le démarrage du moteur Linux échoue encore car la virtualisation AMD SVM est désactivée dans le BIOS et la plateforme de machine virtuelle Windows nécessite son activation effective après redémarrage. Les services natifs Kafka, MinIO et Spark Master/Workers permettent de poursuivre les vérifications locales en attendant cette intervention.
 
+### Exécution Docker distante via GitHub Actions
+
+Le workflow [Vérification Docker Big Data](https://github.com/zouh23/bigdata-saas-multitenant/actions/workflows/docker-verification.yml) exécute Docker Compose sur un runner Linux `ubuntu-24.04`. Il démarre Kafka, MinIO, Jupyter et Spark Standalone avec deux Workers, génère le jeu batch, vérifie les offsets et les KPI du streaming, puis compare les métriques GraphFrames/GraphX. Le serveur MinIO compilé est conservé dans le cache GitHub Actions.
+
+Dans l'onglet **Actions**, sélectionner le workflow et cliquer **Run workflow** pour relancer le test. Le runner publie l'artefact `preuves-docker`, qui contient les journaux des conteneurs, les résultats Spark et les preuves d'intégration. Les conteneurs de cette machine de test sont arrêtés en fin de workflow.
+
+Pour la soutenance sous Windows, `demarrer_demo_windows.ps1` relance les services natifs installés. Les commandes et les questions de préparation sont documentées dans `Soutenance_BigData.md`.
+
 ## 5. Jalon 2 — Pipeline de production Spark–Kafka
 
 `partie5_pipeline.py` lit Kafka, valide les champs, dédoublonne la clé `(order_id, status)` dans un horizon de dix minutes et enrichit les événements avec le référentiel des restaurants. La version `dropDuplicatesWithinWatermark`, disponible à partir de Spark 3.5, borne l'état sans intégrer `event_time` dans la clé métier. Silver est écrit en Parquet, partitionné par `city` et `date`. Les trois requêtes Gold lisent Silver indépendamment, ce qui évite de chaîner deux opérateurs stateful dans la même requête.
@@ -311,7 +319,7 @@ jar cf (Join-Path $env:TEMP 'partie6-graphx.jar') -C $Classes .
 & (Join-Path $SparkRoot 'bin\spark-submit.cmd') --master 'local[2]' --conf "spark.jars.ivySettings=file:///$IvyConfig" --packages org.apache.hadoop:hadoop-aws:3.5.0 --class Partie6GraphX (Join-Path $env:TEMP 'partie6-graphx.jar') s3a://lake http://127.0.0.1:9000
 ```
 
-Pour Spark 3.5.0 / Scala 2.12, utiliser `io.graphframes:graphframes-spark3_2.12:0.12.3` et le connecteur Hadoop AWS 3.3.4. Compiler `Partie6GraphX.scala` avec les JAR Scala du runtime cible, puis soumettre ce JAR via `spark-submit --class Partie6GraphX`. Les binaires Scala 2.13 et 2.12 ne sont pas interchangeables.
+Pour Spark 3.5.0 / Scala 2.12, utiliser `io.graphframes:graphframes-spark3_2.12:0.12.3` et le connecteur Hadoop AWS 3.3.4. Installer `graphframes-py==0.12.3`, `typing_extensions` et `matplotlib` dans l'environnement Python 3.10 du driver. Compiler `Partie6GraphX.scala` avec les JAR Scala du runtime cible, puis soumettre ce JAR via `spark-submit --class Partie6GraphX`. Les binaires Scala 2.13 et 2.12 ne sont pas interchangeables.
 
 ### Résultats mesurés
 

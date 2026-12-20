@@ -1,0 +1,5 @@
+﻿
+GROUP              TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+jalon2-observation orders          0          1094            1094            0               -               -               -
+jalon2-observation orders          1          1065            1065            0               -               -               -
+jalon2-observation orders          2          1062            1062            0               -               -               -

@@ -1,0 +1,577 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+WARNING: package sun.security.action not in java.base
+:: loading settings :: file = C:\Users\zouhair\AppData\Local\Temp\bigdata-partie4-kafka\ivysettings.xml
+:: loading settings :: url = jar:file:/C:/Users/zouhair/AppData/Local/Programs/Python/Python313/Lib/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: C:\Users\zouhair\.ivy2.5.2\cache
+The jars for the packages stored in: C:\Users\zouhair\.ivy2.5.2\jars
+org.apache.spark#spark-sql-kafka-0-10_2.13 added as a dependency
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-6b85cf25-2aa9-44ae-a2dd-b036e3c614f1;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.13;4.3.0 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.3.0 in central
+	found org.apache.kafka#kafka-clients;3.9.2 in central
+	found at.yawk.lz4#lz4-java;1.11.0 in central
+	found org.xerial.snappy#snappy-java;1.1.10.8 in central
+	found org.slf4j#slf4j-api;2.0.17 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.5.0 in central
+	found org.apache.hadoop#hadoop-client-api;3.5.0 in central
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 in central
+	found org.apache.commons#commons-pool2;2.13.1 in central
+	found org.apache.hadoop#hadoop-aws;3.5.0 in central
+	found software.amazon.awssdk#bundle;2.35.4 in central
+	found software.amazon.s3.analyticsaccelerator#analyticsaccelerator-s3;1.3.1 in central
+	found org.wildfly.openssl#wildfly-openssl;2.2.5.Final in central
+:: resolution report :: resolve 401ms :: artifacts dl 22ms
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   15  |   0   |   0   |   0   ||   15  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-6b85cf25-2aa9-44ae-a2dd-b036e3c614f1
+	confs: [default]
+	0 artifacts copied, 15 already retrieved (0kB/13ms)
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+26/12/18 22:46:24 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/18 22:46:25 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/18 22:46:25 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/18 22:46:26 WARN MicroBatchExecution: Disabling AQE since AQE is not supported in stateful workloads.
+26/12/18 22:46:26 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+Requêtes démarrées : orders_console, orders_bronze, counts_city_status, watermark_windows
+26/12/18 22:46:26 WARN MicroBatchExecution: Disabling AQE since AQE is not supported in stateful workloads.
+[Stage 0:>                                                          (0 + 2) / 3][Stage 0:>                  (0 + 2) / 3][Stage 1:>                  (0 + 0) / 3][Stage 0:>    (0 + 2) / 3][Stage 1:>    (0 + 0) / 3][Stage 2:>    (0 + 0) / 3][Stage 0:===> (2 + 1) / 3][Stage 1:>    (0 + 1) / 3][Stage 2:>    (0 + 0) / 3]                                                                                -------------------------------------------
+Batch: 0
+-------------------------------------------
++--------------------------------------------+-------------+-----------+----------+---------+----------+-----------+-----------+----------+-------------------+
+|order_id                                    |restaurant_id|customer_id|city      |status   |amount_mad|items_count|distance_km|courier_id|event_time         |
++--------------------------------------------+-------------+-----------+----------+---------+----------+-----------+-----------+----------+-------------------+
+|ORD-a9d2ac23f8cb49c98345812f3c818cbf-0000004|R-025        |C-38160    |Fes       |DELIVERED|108.32    |2          |4.71       |L-FES-11  |2026-12-18 21:35:23|
+|ORD-a9d2ac23f8cb49c98345812f3c818cbf-0000008|R-095        |C-29988    |Casablanca|DELIVERED|121.97    |2          |4.96       |L-CAS-22  |2026-12-18 21:35:17|
+|ORD-a9d2ac23f8cb49c98345812f3c818cbf-0000012|R-027        |C-96863    |Fes       |CANCELLED|154.39    |3          |11.43      |L-FES-17  |2026-12-18 21:35:20|
+|ORD-a9d2ac23f8cb49c98345812f3c818cbf-0000016|R-013        |C-30178    |Marrakech |DELIVERED|168.21    |3          |4.09       |L-MAR-24  |2026-12-18 21:35:27|
+|ORD-a9d2ac23f8cb49c98345812f3c818cbf-0000018|R-010        |C-28718    |Marrakech |DELIVERED|345.37    |6          |6.03       |L-MAR-06  |2026-12-18 21:35:19|
+|ORD-a9d2ac23f8cb49c98345812f3c818cbf-0000020|R-041        |C-18759    |Casablanca|DELIVERED|274.1     |8          |8.17       |L-CAS-19  |2026-12-18 21:35:27|
+|ORD-a9d2ac23f8cb49c98345812f3c818cbf-0000021|R-178        |C-95599    |Marrakech |DELIVERED|139.86    |2          |7.2        |L-MAR-17  |2026-12-18 21:35:18|
+|ORD-a9d2ac23f8cb49c98345812f3c818cbf-0000022|R-077        |C-38461    |Rabat     |DELIVERED|192.47    |3          |7.48       |L-RAB-10  |2026-12-18 21:35:18|
+|ORD-a9d2ac23f8cb49c98345812f3c818cbf-0000024|R-108        |C-03823    |Tanger    |DELIVERED|181.29    |6          |8.91       |L-TAN-24  |2026-12-18 21:35:18|
+|ORD-a9d2ac23f8cb49c98345812f3c818cbf-0000026|R-023        |C-77579    |Tanger    |DELIVERED|270.93    |5          |11.36      |L-TAN-08  |2026-12-18 21:35:23|
++--------------------------------------------+-------------+-----------+----------+---------+----------+-----------+-----------+----------+-------------------+
+only showing top 10 rows
+[Stage 1:=>   (1 + 2) / 3][Stage 2:>    (0 + 0) / 3][Stage 4:>    (0 + 0) / 3]                                                                                {"query": "orders_console", "batchId": 0, "numInputRows": 614, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "null", "endOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "latestOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "numInputRows": 614, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 150.2, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "orders_bronze", "batchId": 0, "numInputRows": 614, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "null", "endOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "latestOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "numInputRows": 614, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 137.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+[Stage 2:>                  (0 + 0) / 3][Stage 4:>                  (0 + 2) / 3][Stage 2:>                  (0 + 1) / 3][Stage 4:============>      (2 + 1) / 3][Stage 2:>                                                          (0 + 2) / 3][Stage 2:===================>                                       (1 + 1) / 3][Stage 2:============>      (2 + 1) / 3][Stage 5:==============>    (3 + 1) / 4]                                                                                -------------------------------------------
+Batch: 0
+-------------------------------------------
++----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Tanger    |CANCELLED|13   |
+|Fes       |CREATED  |7    |
+|Agadir    |CANCELLED|10   |
+|Agadir    |CREATED  |9    |
+|Tanger    |DELIVERED|87   |
+|Fes       |PICKED_UP|13   |
+|Fes       |DELIVERED|70   |
+|Tanger    |PICKED_UP|8    |
+|Agadir    |PICKED_UP|11   |
+|Marrakech |DELIVERED|82   |
+|Rabat     |CANCELLED|3    |
+|Marrakech |CANCELLED|8    |
+|Rabat     |CREATED  |6    |
+|Casablanca|CANCELLED|7    |
+|Casablanca|PICKED_UP|8    |
+|Fes       |CANCELLED|9    |
+|Marrakech |CREATED  |6    |
+|Rabat     |PICKED_UP|13   |
+|Agadir    |DELIVERED|71   |
+|Casablanca|DELIVERED|69   |
+|Rabat     |DELIVERED|77   |
+|Casablanca|CREATED  |8    |
+|Tanger    |CREATED  |5    |
+|Marrakech |PICKED_UP|14   |
++----------+---------+-----+
+
+26/12/18 22:46:32 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6607 milliseconds
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++------------------------------------------+----------+---------+-----+
+|window                                    |city      |status   |count|
++------------------------------------------+----------+---------+-----+
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Tanger    |CANCELLED|13   |
+|{2026-12-18 21:20:00, 2026-12-18 21:30:00}|Rabat     |DELIVERED|4    |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Tanger    |PICKED_UP|8    |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Agadir    |PICKED_UP|11   |
+|{2026-12-18 21:20:00, 2026-12-18 21:30:00}|Agadir    |CREATED  |1    |
+|{2026-12-18 21:20:00, 2026-12-18 21:30:00}|Casablanca|DELIVERED|4    |
+|{2026-12-18 21:20:00, 2026-12-18 21:30:00}|Casablanca|CANCELLED|1    |
+|{2026-12-18 21:20:00, 2026-12-18 21:30:00}|Fes       |DELIVERED|3    |
+|{2026-12-18 21:20:00, 2026-12-18 21:30:00}|Agadir    |DELIVERED|1    |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Fes       |CANCELLED|9    |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Tanger    |DELIVERED|87   |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Marrakech |PICKED_UP|14   |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Fes       |CREATED  |7    |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Casablanca|CREATED  |8    |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Casablanca|PICKED_UP|7    |
+|{2026-12-18 21:20:00, 2026-12-18 21:30:00}|Agadir    |CANCELLED|2    |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Marrakech |CREATED  |4    |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Tanger    |CREATED  |5    |
+|{2026-12-18 21:20:00, 2026-12-18 21:30:00}|Marrakech |CREATED  |2    |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Casablanca|DELIVERED|65   |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Marrakech |DELIVERED|82   |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Rabat     |DELIVERED|73   |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Casablanca|CANCELLED|6    |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Rabat     |CANCELLED|3    |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Rabat     |CREATED  |6    |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Fes       |DELIVERED|67   |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Agadir    |DELIVERED|70   |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Fes       |PICKED_UP|13   |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Rabat     |PICKED_UP|13   |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Marrakech |CANCELLED|8    |
++------------------------------------------+----------+---------+-----+
+only showing top 30 rows
+26/12/18 22:46:33 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6512 milliseconds
+{"query": "counts_city_status", "batchId": 0, "numInputRows": 614, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "null", "endOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "latestOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "numInputRows": 614, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 93.1, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "watermark_windows", "batchId": 0, "numInputRows": 614, "eventTime": {"avg": "2026-12-18T21:35:50.425Z", "max": "2026-12-18T21:36:59.000Z", "min": "2026-12-18T21:21:08.000Z", "watermark": "1970-01-01T00:00:00.000Z"}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "null", "endOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "latestOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "numInputRows": 614, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 94.3, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+-------------------------------------------
+Batch: 1
+-------------------------------------------
++------+----+------+-----+
+|window|city|status|count|
++------+----+------+-----+
++------+----+------+-----+
+
+{"query": "watermark_windows", "batchId": 1, "numInputRows": 0, "eventTime": {"watermark": "2026-12-18T21:26:59.000Z"}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "endOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "latestOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "orders_console", "batchId": 1, "numInputRows": 0, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "endOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "latestOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "orders_bronze", "batchId": 1, "numInputRows": 0, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "endOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "latestOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "counts_city_status", "batchId": 1, "numInputRows": 0, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "endOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "latestOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "watermark_windows", "batchId": 2, "numInputRows": 0, "eventTime": {"watermark": "2026-12-18T21:26:59.000Z"}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "endOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "latestOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+-------------------------------------------
+Batch: 1
+-------------------------------------------
++--------------------------------------------+-------------+-----------+----------+---------+----------+-----------+-----------+----------+-------------------+
+|order_id                                    |restaurant_id|customer_id|city      |status   |amount_mad|items_count|distance_km|courier_id|event_time         |
++--------------------------------------------+-------------+-----------+----------+---------+----------+-----------+-----------+----------+-------------------+
+|ORD-e43d628207e34ff8b7f567548e50604c-0000001|R-023        |C-15415    |Marrakech |DELIVERED|352.2     |7          |2.24       |L-MAR-04  |2026-12-18 21:46:54|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000002|R-007        |C-26025    |Tanger    |CANCELLED|100.83    |2          |11.92      |L-TAN-28  |2026-12-18 21:46:49|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000003|R-058        |C-03826    |Fes       |CREATED  |437.35    |7          |6.06       |L-FES-03  |2026-12-18 21:46:50|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000004|R-010        |C-62275    |Casablanca|CANCELLED|99.95     |2          |6.18       |L-CAS-21  |2026-12-18 21:46:51|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000005|R-072        |C-85918    |Marrakech |DELIVERED|276.84    |6          |11.68      |L-MAR-10  |2026-12-18 21:46:53|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000004|R-010        |C-62275    |Casablanca|CANCELLED|99.95     |2          |6.18       |L-CAS-21  |2026-12-18 21:46:51|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000006|R-187        |C-72722    |Agadir    |DELIVERED|125.36    |2          |3.58       |L-AGA-05  |2026-12-18 21:46:51|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000007|R-116        |C-99038    |Rabat     |DELIVERED|340.17    |6          |10.41      |L-RAB-02  |2026-12-18 21:46:45|
++--------------------------------------------+-------------+-----------+----------+---------+----------+-----------+-----------+----------+-------------------+
+
+{"query": "orders_console", "batchId": 1, "numInputRows": 8, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "endOffset": "{\"orders\": {\"0\": 197, \"1\": 235, \"2\": 190}}", "latestOffset": "{\"orders\": {\"0\": 197, \"1\": 235, \"2\": 190}}", "numInputRows": 8, "inputRowsPerSecond": 1.6, "processedRowsPerSecond": 14.9, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++------------------------------------------+----------+---------+-----+
+|window                                    |city      |status   |count|
++------------------------------------------+----------+---------+-----+
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Marrakech |DELIVERED|2    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Casablanca|CANCELLED|2    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Agadir    |DELIVERED|1    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Rabat     |DELIVERED|1    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Tanger    |CANCELLED|1    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Fes       |CREATED  |1    |
++------------------------------------------+----------+---------+-----+
+
+{"query": "orders_bronze", "batchId": 1, "numInputRows": 8, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "endOffset": "{\"orders\": {\"0\": 197, \"1\": 235, \"2\": 190}}", "latestOffset": "{\"orders\": {\"0\": 197, \"1\": 235, \"2\": 190}}", "numInputRows": 8, "inputRowsPerSecond": 1.6, "processedRowsPerSecond": 11.8, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "watermark_windows", "batchId": 2, "numInputRows": 8, "eventTime": {"avg": "2026-12-18T21:46:50.500Z", "max": "2026-12-18T21:46:54.000Z", "min": "2026-12-18T21:46:45.000Z", "watermark": "2026-12-18T21:26:59.000Z"}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "endOffset": "{\"orders\": {\"0\": 197, \"1\": 235, \"2\": 190}}", "latestOffset": "{\"orders\": {\"0\": 197, \"1\": 235, \"2\": 190}}", "numInputRows": 8, "inputRowsPerSecond": 1.6, "processedRowsPerSecond": 7.1, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+-------------------------------------------
+Batch: 1
+-------------------------------------------
++----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Tanger    |CANCELLED|14   |
+|Fes       |CREATED  |8    |
+|Agadir    |CANCELLED|10   |
+|Agadir    |CREATED  |9    |
+|Tanger    |DELIVERED|87   |
+|Fes       |PICKED_UP|13   |
+|Fes       |DELIVERED|70   |
+|Tanger    |PICKED_UP|8    |
+|Agadir    |PICKED_UP|11   |
+|Marrakech |DELIVERED|84   |
+|Rabat     |CANCELLED|3    |
+|Marrakech |CANCELLED|8    |
+|Rabat     |CREATED  |6    |
+|Casablanca|CANCELLED|9    |
+|Casablanca|PICKED_UP|8    |
+|Fes       |CANCELLED|9    |
+|Marrakech |CREATED  |6    |
+|Rabat     |PICKED_UP|13   |
+|Agadir    |DELIVERED|72   |
+|Casablanca|DELIVERED|69   |
+|Rabat     |DELIVERED|78   |
+|Casablanca|CREATED  |8    |
+|Tanger    |CREATED  |5    |
+|Marrakech |PICKED_UP|14   |
++----------+---------+-----+
+
+{"query": "counts_city_status", "batchId": 1, "numInputRows": 8, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 195, \"1\": 231, \"2\": 188}}", "endOffset": "{\"orders\": {\"0\": 197, \"1\": 235, \"2\": 190}}", "latestOffset": "{\"orders\": {\"0\": 197, \"1\": 235, \"2\": 190}}", "numInputRows": 8, "inputRowsPerSecond": 1.6, "processedRowsPerSecond": 4.8, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++--------------------------------------------+-------------+-----------+---------+---------+----------+-----------+-----------+----------+-------------------+
+|order_id                                    |restaurant_id|customer_id|city     |status   |amount_mad|items_count|distance_km|courier_id|event_time         |
++--------------------------------------------+-------------+-----------+---------+---------+----------+-----------+-----------+----------+-------------------+
+|ORD-e43d628207e34ff8b7f567548e50604c-0000008|R-025        |C-16957    |Rabat    |DELIVERED|231.88    |5          |1.33       |L-RAB-01  |2026-12-18 21:46:49|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000010|R-067        |C-21119    |Rabat    |PICKED_UP|251.51    |8          |6.28       |L-RAB-30  |2026-12-18 21:46:51|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000011|R-059        |C-25426    |Rabat    |DELIVERED|270.85    |6          |5.14       |L-RAB-04  |2026-12-18 21:46:52|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000012|R-070        |C-28733    |Marrakech|PICKED_UP|357.95    |7          |9.75       |L-MAR-09  |2026-12-18 21:46:52|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000015|R-136        |C-60459    |Tanger   |DELIVERED|71.34     |1          |9.29       |L-TAN-11  |2026-12-18 21:46:53|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000020|R-031        |C-45962    |Marrakech|DELIVERED|330.59    |6          |7.93       |L-MAR-30  |2026-12-18 21:46:50|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000023|R-003        |C-30090    |Marrakech|CANCELLED|46.04     |1          |2.52       |L-MAR-19  |2026-12-18 21:46:46|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000027|R-193        |C-92207    |Tanger   |CANCELLED|125.82    |4          |5.91       |L-TAN-23  |2026-12-18 21:46:48|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000028|R-138        |C-58601    |Marrakech|DELIVERED|149.97    |4          |1.46       |L-MAR-22  |2026-12-18 21:46:48|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000029|R-140        |C-81682    |Rabat    |DELIVERED|117.2     |2          |3.07       |L-RAB-02  |2026-12-18 21:46:50|
++--------------------------------------------+-------------+-----------+---------+---------+----------+-----------+-----------+----------+-------------------+
+only showing top 10 rows
+{"query": "orders_console", "batchId": 2, "numInputRows": 100, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 197, \"1\": 235, \"2\": 190}}", "endOffset": "{\"orders\": {\"0\": 231, \"1\": 270, \"2\": 221}}", "latestOffset": "{\"orders\": {\"0\": 231, \"1\": 270, \"2\": 221}}", "numInputRows": 100, "inputRowsPerSecond": 20.0, "processedRowsPerSecond": 166.4, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Tanger    |CANCELLED|16   |
+|Fes       |CREATED  |9    |
+|Agadir    |CANCELLED|11   |
+|Agadir    |CREATED  |12   |
+|Tanger    |DELIVERED|97   |
+|Fes       |PICKED_UP|15   |
+|Fes       |DELIVERED|88   |
+|Tanger    |PICKED_UP|9    |
+|Agadir    |PICKED_UP|13   |
+|Marrakech |DELIVERED|96   |
+|Rabat     |CANCELLED|4    |
+|Marrakech |CANCELLED|11   |
+|Rabat     |CREATED  |7    |
+|Casablanca|CANCELLED|12   |
+|Casablanca|PICKED_UP|10   |
+|Fes       |CANCELLED|9    |
+|Marrakech |CREATED  |7    |
+|Rabat     |PICKED_UP|15   |
+|Agadir    |DELIVERED|78   |
+|Casablanca|DELIVERED|80   |
+|Rabat     |DELIVERED|91   |
+|Casablanca|CREATED  |8    |
+|Tanger    |CREATED  |6    |
+|Marrakech |PICKED_UP|18   |
++----------+---------+-----+
+
+-------------------------------------------
+Batch: 3
+-------------------------------------------
++------------------------------------------+----------+---------+-----+
+|window                                    |city      |status   |count|
++------------------------------------------+----------+---------+-----+
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Marrakech |PICKED_UP|3    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Agadir    |PICKED_UP|2    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Fes       |DELIVERED|18   |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Rabat     |DELIVERED|14   |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Marrakech |DELIVERED|14   |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Marrakech |CANCELLED|3    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Agadir    |DELIVERED|7    |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Marrakech |PICKED_UP|15   |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Casablanca|CANCELLED|5    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Casablanca|PICKED_UP|2    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Marrakech |CREATED  |1    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Fes       |PICKED_UP|2    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Tanger    |DELIVERED|10   |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Tanger    |CREATED  |1    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Tanger    |PICKED_UP|1    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Rabat     |CANCELLED|1    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Rabat     |PICKED_UP|2    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Tanger    |CANCELLED|3    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Casablanca|DELIVERED|11   |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Rabat     |CREATED  |1    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Agadir    |CANCELLED|1    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Fes       |CREATED  |2    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Agadir    |CREATED  |3    |
++------------------------------------------+----------+---------+-----+
+
+{"query": "orders_bronze", "batchId": 2, "numInputRows": 100, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 197, \"1\": 235, \"2\": 190}}", "endOffset": "{\"orders\": {\"0\": 231, \"1\": 270, \"2\": 221}}", "latestOffset": "{\"orders\": {\"0\": 231, \"1\": 270, \"2\": 221}}", "numInputRows": 100, "inputRowsPerSecond": 20.0, "processedRowsPerSecond": 140.8, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "counts_city_status", "batchId": 2, "numInputRows": 100, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 197, \"1\": 235, \"2\": 190}}", "endOffset": "{\"orders\": {\"0\": 231, \"1\": 270, \"2\": 221}}", "latestOffset": "{\"orders\": {\"0\": 231, \"1\": 270, \"2\": 221}}", "numInputRows": 100, "inputRowsPerSecond": 20.0, "processedRowsPerSecond": 84.7, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "watermark_windows", "batchId": 3, "numInputRows": 100, "eventTime": {"avg": "2026-12-18T21:46:39.200Z", "max": "2026-12-18T21:46:59.000Z", "min": "2026-12-18T21:35:06.000Z", "watermark": "2026-12-18T21:36:54.000Z"}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 197, \"1\": 235, \"2\": 190}}", "endOffset": "{\"orders\": {\"0\": 231, \"1\": 270, \"2\": 221}}", "latestOffset": "{\"orders\": {\"0\": 231, \"1\": 270, \"2\": 221}}", "numInputRows": 100, "inputRowsPerSecond": 20.0, "processedRowsPerSecond": 72.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+-------------------------------------------
+Batch: 3
+-------------------------------------------
++--------------------------------------------+-------------+-----------+----------+---------+----------+-----------+-----------+----------+-------------------+
+|order_id                                    |restaurant_id|customer_id|city      |status   |amount_mad|items_count|distance_km|courier_id|event_time         |
++--------------------------------------------+-------------+-----------+----------+---------+----------+-----------+-----------+----------+-------------------+
+|ORD-e43d628207e34ff8b7f567548e50604c-0000111|R-170        |C-92745    |Marrakech |DELIVERED|124.35    |3          |11.26      |L-MAR-01  |2026-12-18 21:46:55|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000113|R-113        |C-13201    |Marrakech |DELIVERED|49.46     |1          |9.82       |L-MAR-27  |2026-12-18 21:46:59|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000115|R-198        |C-90356    |Agadir    |DELIVERED|170.45    |5          |3.26       |L-AGA-14  |2026-12-18 21:46:57|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000121|R-199        |C-60333    |Marrakech |CANCELLED|214.01    |5          |10.91      |L-MAR-14  |2026-12-18 21:46:54|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000122|R-052        |C-17418    |Casablanca|CREATED  |399.42    |7          |7.64       |L-CAS-04  |2026-12-18 21:46:52|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000129|R-037        |C-92016    |Casablanca|DELIVERED|214.4     |4          |1.53       |L-CAS-19  |2026-12-18 21:47:00|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000130|R-037        |C-16044    |Rabat     |DELIVERED|103.55    |3          |0.77       |L-RAB-14  |2026-12-18 21:46:59|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000131|R-033        |C-15100    |Marrakech |PICKED_UP|395.85    |7          |9.72       |L-MAR-28  |2026-12-18 21:46:59|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000139|R-082        |C-61172    |Tanger    |PICKED_UP|340.01    |8          |10.81      |L-TAN-19  |2026-12-18 21:46:54|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000142|R-104        |C-49072    |Marrakech |DELIVERED|360.05    |7          |0.74       |L-MAR-29  |2026-12-18 21:46:55|
++--------------------------------------------+-------------+-----------+----------+---------+----------+-----------+-----------+----------+-------------------+
+only showing top 10 rows
+{"query": "orders_console", "batchId": 3, "numInputRows": 99, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 231, \"1\": 270, \"2\": 221}}", "endOffset": "{\"orders\": {\"0\": 268, \"1\": 301, \"2\": 252}}", "latestOffset": "{\"orders\": {\"0\": 268, \"1\": 301, \"2\": 252}}", "numInputRows": 99, "inputRowsPerSecond": 19.8, "processedRowsPerSecond": 275.8, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "orders_bronze", "batchId": 3, "numInputRows": 99, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 231, \"1\": 270, \"2\": 221}}", "endOffset": "{\"orders\": {\"0\": 268, \"1\": 301, \"2\": 252}}", "latestOffset": "{\"orders\": {\"0\": 268, \"1\": 301, \"2\": 252}}", "numInputRows": 99, "inputRowsPerSecond": 19.8, "processedRowsPerSecond": 144.3, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+-------------------------------------------
+Batch: 3
+-------------------------------------------
++----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Tanger    |CANCELLED|18   |
+|Fes       |CREATED  |9    |
+|Agadir    |CANCELLED|11   |
+|Agadir    |CREATED  |13   |
+|Tanger    |DELIVERED|103  |
+|Fes       |PICKED_UP|15   |
+|Fes       |DELIVERED|96   |
+|Tanger    |PICKED_UP|13   |
+|Agadir    |PICKED_UP|14   |
+|Marrakech |DELIVERED|115  |
+|Rabat     |CANCELLED|7    |
+|Marrakech |CANCELLED|14   |
+|Rabat     |CREATED  |8    |
+|Casablanca|CANCELLED|12   |
+|Casablanca|PICKED_UP|12   |
+|Fes       |CANCELLED|10   |
+|Marrakech |CREATED  |10   |
+|Rabat     |PICKED_UP|18   |
+|Agadir    |DELIVERED|91   |
+|Casablanca|DELIVERED|92   |
+|Rabat     |DELIVERED|105  |
+|Casablanca|CREATED  |10   |
+|Tanger    |CREATED  |6    |
+|Marrakech |PICKED_UP|19   |
++----------+---------+-----+
+
+-------------------------------------------
+Batch: 4
+-------------------------------------------
++------------------------------------------+----------+---------+-----+
+|window                                    |city      |status   |count|
++------------------------------------------+----------+---------+-----+
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Marrakech |PICKED_UP|4    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Fes       |DELIVERED|24   |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Agadir    |PICKED_UP|3    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Marrakech |DELIVERED|32   |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Agadir    |DELIVERED|20   |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Marrakech |CANCELLED|6    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Rabat     |DELIVERED|28   |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Marrakech |CREATED  |4    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Casablanca|PICKED_UP|4    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Fes       |CANCELLED|1    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Casablanca|CREATED  |2    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Tanger    |PICKED_UP|5    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Tanger    |DELIVERED|16   |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Rabat     |CANCELLED|4    |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Marrakech |DELIVERED|83   |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Casablanca|DELIVERED|23   |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Rabat     |PICKED_UP|4    |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Fes       |DELIVERED|69   |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Rabat     |CREATED  |2    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Tanger    |CANCELLED|5    |
+|{2026-12-18 21:30:00, 2026-12-18 21:40:00}|Rabat     |PICKED_UP|14   |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Agadir    |CREATED  |4    |
++------------------------------------------+----------+---------+-----+
+
+{"query": "counts_city_status", "batchId": 3, "numInputRows": 99, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 231, \"1\": 270, \"2\": 221}}", "endOffset": "{\"orders\": {\"0\": 268, \"1\": 301, \"2\": 252}}", "latestOffset": "{\"orders\": {\"0\": 268, \"1\": 301, \"2\": 252}}", "numInputRows": 99, "inputRowsPerSecond": 19.8, "processedRowsPerSecond": 96.1, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "watermark_windows", "batchId": 4, "numInputRows": 99, "eventTime": {"avg": "2026-12-18T21:46:20.757Z", "max": "2026-12-18T21:47:04.000Z", "min": "2026-12-18T21:32:40.000Z", "watermark": "2026-12-18T21:36:59.000Z"}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 231, \"1\": 270, \"2\": 221}}", "endOffset": "{\"orders\": {\"0\": 268, \"1\": 301, \"2\": 252}}", "latestOffset": "{\"orders\": {\"0\": 268, \"1\": 301, \"2\": 252}}", "numInputRows": 99, "inputRowsPerSecond": 19.8, "processedRowsPerSecond": 81.8, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+[Stage 26:==> (2 + 1) / 3][Stage 27:>   (0 + 1) / 3][Stage 28:>   (0 + 0) / 3]                                                                                -------------------------------------------
+Batch: 4
+-------------------------------------------
++--------------------------------------------+-------------+-----------+----------+---------+----------+-----------+-----------+----------+-------------------+
+|order_id                                    |restaurant_id|customer_id|city      |status   |amount_mad|items_count|distance_km|courier_id|event_time         |
++--------------------------------------------+-------------+-----------+----------+---------+----------+-----------+-----------+----------+-------------------+
+|ORD-e43d628207e34ff8b7f567548e50604c-0000206|R-150        |C-74560    |Marrakech |DELIVERED|204.77    |4          |10.2       |L-MAR-02  |2026-12-18 21:46:56|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000209|R-061        |C-44752    |Marrakech |DELIVERED|249.94    |4          |8.21       |L-MAR-13  |2026-12-18 21:47:04|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000213|R-052        |C-96488    |Casablanca|DELIVERED|374.32    |8          |4.71       |L-CAS-27  |2026-12-18 21:46:56|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000214|R-095        |C-06146    |Rabat     |DELIVERED|52.07     |1          |11.84      |L-RAB-18  |2026-12-18 21:47:04|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000216|R-038        |C-20869    |Casablanca|DELIVERED|452.36    |8          |6.08       |L-CAS-13  |2026-12-18 21:47:04|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000218|R-190        |C-86221    |Agadir    |DELIVERED|199.96    |6          |2.36       |L-AGA-16  |2026-12-18 21:46:59|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000205|R-182        |C-33629    |Marrakech |DELIVERED|264.3     |8          |8.49       |L-MAR-20  |2026-12-18 21:47:00|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000208|R-019        |C-13503    |Tanger    |CANCELLED|438.3     |7          |11.16      |L-TAN-11  |2026-12-18 21:47:01|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000212|R-110        |C-67717    |Casablanca|DELIVERED|128.54    |2          |5.89       |L-CAS-26  |2026-12-18 21:47:00|
+|ORD-e43d628207e34ff8b7f567548e50604c-0000217|R-128        |C-79728    |Fes       |DELIVERED|145.85    |2          |3.25       |L-FES-02  |2026-12-18 21:46:57|
++--------------------------------------------+-------------+-----------+----------+---------+----------+-----------+-----------+----------+-------------------+
+only showing top 10 rows
+{"query": "orders_console", "batchId": 4, "numInputRows": 23, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 268, \"1\": 301, \"2\": 252}}", "endOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "latestOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "numInputRows": 23, "inputRowsPerSecond": 4.6, "processedRowsPerSecond": 18.6, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+[Stage 28:============>     (2 + 1) / 3][Stage 30:>                 (0 + 1) / 3]{"query": "orders_bronze", "batchId": 4, "numInputRows": 23, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 268, \"1\": 301, \"2\": 252}}", "endOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "latestOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "numInputRows": 23, "inputRowsPerSecond": 4.6, "processedRowsPerSecond": 12.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+[Stage 30:===================>                                      (1 + 1) / 3]                                                                                -------------------------------------------
+Batch: 4
+-------------------------------------------
++----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Tanger    |CANCELLED|19   |
+|Fes       |CREATED  |9    |
+|Agadir    |CANCELLED|11   |
+|Agadir    |CREATED  |13   |
+|Tanger    |DELIVERED|104  |
+|Fes       |PICKED_UP|15   |
+|Fes       |DELIVERED|97   |
+|Tanger    |PICKED_UP|13   |
+|Agadir    |PICKED_UP|15   |
+|Marrakech |DELIVERED|121  |
+|Rabat     |CANCELLED|7    |
+|Marrakech |CANCELLED|14   |
+|Rabat     |CREATED  |11   |
+|Casablanca|CANCELLED|12   |
+|Casablanca|PICKED_UP|13   |
+|Fes       |CANCELLED|11   |
+|Marrakech |CREATED  |10   |
+|Rabat     |PICKED_UP|18   |
+|Agadir    |DELIVERED|93   |
+|Casablanca|DELIVERED|96   |
+|Rabat     |DELIVERED|107  |
+|Casablanca|CREATED  |10   |
+|Tanger    |CREATED  |6    |
+|Marrakech |PICKED_UP|19   |
++----------+---------+-----+
+
+{"query": "counts_city_status", "batchId": 4, "numInputRows": 23, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 268, \"1\": 301, \"2\": 252}}", "endOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "latestOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "numInputRows": 23, "inputRowsPerSecond": 4.6, "processedRowsPerSecond": 7.2, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+-------------------------------------------
+Batch: 5
+-------------------------------------------
++------------------------------------------+----------+---------+-----+
+|window                                    |city      |status   |count|
++------------------------------------------+----------+---------+-----+
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Fes       |DELIVERED|25   |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Agadir    |PICKED_UP|4    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Marrakech |DELIVERED|38   |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Rabat     |DELIVERED|30   |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Agadir    |DELIVERED|22   |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Casablanca|PICKED_UP|5    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Fes       |CANCELLED|2    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Tanger    |DELIVERED|17   |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Casablanca|DELIVERED|27   |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Tanger    |CANCELLED|6    |
+|{2026-12-18 21:40:00, 2026-12-18 21:50:00}|Rabat     |CREATED  |5    |
++------------------------------------------+----------+---------+-----+
+
+{"query": "watermark_windows", "batchId": 5, "numInputRows": 23, "eventTime": {"avg": "2026-12-18T21:46:46.217Z", "max": "2026-12-18T21:47:05.000Z", "min": "2026-12-18T21:41:42.000Z", "watermark": "2026-12-18T21:37:04.000Z"}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 268, \"1\": 301, \"2\": 252}}", "endOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "latestOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "numInputRows": 23, "inputRowsPerSecond": 4.6, "processedRowsPerSecond": 5.9, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+-------------------------------------------
+Batch: 6
+-------------------------------------------
++------+----+------+-----+
+|window|city|status|count|
++------+----+------+-----+
++------+----+------+-----+
+
+{"query": "watermark_windows", "batchId": 6, "numInputRows": 0, "eventTime": {"watermark": "2026-12-18T21:37:05.000Z"}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "endOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "latestOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "orders_console", "batchId": 5, "numInputRows": 0, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "endOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "latestOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "orders_bronze", "batchId": 5, "numInputRows": 0, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "endOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "latestOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "counts_city_status", "batchId": 5, "numInputRows": 0, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "endOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "latestOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "watermark_windows", "batchId": 7, "numInputRows": 0, "eventTime": {"watermark": "2026-12-18T21:37:05.000Z"}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "endOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "latestOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "orders_console", "batchId": 5, "numInputRows": 0, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "endOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "latestOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "orders_bronze", "batchId": 5, "numInputRows": 0, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "endOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "latestOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "counts_city_status", "batchId": 5, "numInputRows": 0, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "endOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "latestOffset": "{\"orders\": {\"0\": 274, \"1\": 310, \"2\": 260}}", "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+26/12/18 22:47:32 WARN DAGScheduler: Failed to cancel job group f8883732-b95c-46de-b969-10063a531885. Cannot find active jobs for it.
+26/12/18 22:47:32 WARN DAGScheduler: Failed to cancel job group f8883732-b95c-46de-b969-10063a531885. Cannot find active jobs for it.
+26/12/18 22:47:32 WARN DAGScheduler: Failed to cancel job group b5f55001-2c41-400f-b843-7b81f84714e2. Cannot find active jobs for it.
+26/12/18 22:47:32 WARN DAGScheduler: Failed to cancel job group b5f55001-2c41-400f-b843-7b81f84714e2. Cannot find active jobs for it.
+26/12/18 22:47:32 WARN DAGScheduler: Failed to cancel job group 8ce24219-3bda-43c4-ad49-0e8c5805cdff. Cannot find active jobs for it.
+26/12/18 22:47:32 WARN DAGScheduler: Failed to cancel job group 8ce24219-3bda-43c4-ad49-0e8c5805cdff. Cannot find active jobs for it.
+26/12/18 22:47:32 WARN DAGScheduler: Failed to cancel job group 9de5d7f8-7ba4-438c-aa99-a64a7ce45486. Cannot find active jobs for it.
+26/12/18 22:47:32 WARN DAGScheduler: Failed to cancel job group 9de5d7f8-7ba4-438c-aa99-a64a7ce45486. Cannot find active jobs for it.
+26/12/18 22:47:32 WARN SparkEnv: Exception while deleting Spark temp dir: C:\Users\zouhair\AppData\Local\Temp\spark-218360a5-05ed-4ec2-b26b-27b11fb774ac\userFiles-34117c24-b33d-4a5b-a74c-4236d39044d3
+java.io.IOException: Failed to delete: C:\Users\zouhair\AppData\Local\Temp\spark-218360a5-05ed-4ec2-b26b-27b11fb774ac\userFiles-34117c24-b33d-4a5b-a74c-4236d39044d3\software.amazon.s3.analyticsaccelerator_analyticsaccelerator-s3-1.3.1.jar
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:310)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:279)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:293)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:279)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:250)
+	at org.apache.spark.util.SparkFileUtils.deleteRecursively(SparkFileUtils.scala:173)
+	at org.apache.spark.util.SparkFileUtils.deleteRecursively$(SparkFileUtils.scala:172)
+	at org.apache.spark.util.Utils$.deleteRecursively(Utils.scala:1062)
+	at org.apache.spark.SparkEnv.stop(SparkEnv.scala:299)
+	at org.apache.spark.SparkContext.$anonfun$stop$25(SparkContext.scala:2409)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1314)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2409)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2311)
+	at org.apache.spark.api.java.JavaSparkContext.stop(JavaSparkContext.scala:552)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+26/12/18 22:47:32 ERROR ShutdownHookManager: Exception while deleting Spark temp dir: C:\Users\zouhair\AppData\Local\Temp\spark-218360a5-05ed-4ec2-b26b-27b11fb774ac
+java.io.IOException: Failed to delete: C:\Users\zouhair\AppData\Local\Temp\spark-218360a5-05ed-4ec2-b26b-27b11fb774ac\userFiles-34117c24-b33d-4a5b-a74c-4236d39044d3\software.amazon.s3.analyticsaccelerator_analyticsaccelerator-s3-1.3.1.jar
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:310)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:279)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:293)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:279)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:293)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:279)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:250)
+	at org.apache.spark.util.SparkFileUtils.deleteRecursively(SparkFileUtils.scala:173)
+	at org.apache.spark.util.SparkFileUtils.deleteRecursively$(SparkFileUtils.scala:172)
+	at org.apache.spark.util.Utils$.deleteRecursively(Utils.scala:1062)
+	at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4(ShutdownHookManager.scala:70)
+	at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4$adapted(ShutdownHookManager.scala:67)
+	at scala.collection.ArrayOps$.foreach$extension(ArrayOps.scala:1324)
+	at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$2(ShutdownHookManager.scala:67)
+	at org.apache.spark.util.SparkShutdownHook.run(ShutdownHookManager.scala:231)
+	at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$2(ShutdownHookManager.scala:205)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1963)
+	at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$1(ShutdownHookManager.scala:205)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.util.Try$.apply(Try.scala:217)
+	at org.apache.spark.util.SparkShutdownHookManager.runAll(ShutdownHookManager.scala:205)
+	at org.apache.spark.util.SparkShutdownHookManager$$anon$2.run(ShutdownHookManager.scala:184)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+26/12/18 22:47:32 ERROR ShutdownHookManager: Exception while deleting Spark temp dir: C:\Users\zouhair\AppData\Local\Temp\spark-218360a5-05ed-4ec2-b26b-27b11fb774ac\userFiles-34117c24-b33d-4a5b-a74c-4236d39044d3
+java.io.IOException: Failed to delete: C:\Users\zouhair\AppData\Local\Temp\spark-218360a5-05ed-4ec2-b26b-27b11fb774ac\userFiles-34117c24-b33d-4a5b-a74c-4236d39044d3\software.amazon.s3.analyticsaccelerator_analyticsaccelerator-s3-1.3.1.jar
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:310)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:279)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:293)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:279)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:250)
+	at org.apache.spark.util.SparkFileUtils.deleteRecursively(SparkFileUtils.scala:173)
+	at org.apache.spark.util.SparkFileUtils.deleteRecursively$(SparkFileUtils.scala:172)
+	at org.apache.spark.util.Utils$.deleteRecursively(Utils.scala:1062)
+	at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4(ShutdownHookManager.scala:70)
+	at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4$adapted(ShutdownHookManager.scala:67)
+	at scala.collection.ArrayOps$.foreach$extension(ArrayOps.scala:1324)
+	at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$2(ShutdownHookManager.scala:67)
+	at org.apache.spark.util.SparkShutdownHook.run(ShutdownHookManager.scala:231)
+	at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$2(ShutdownHookManager.scala:205)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1963)
+	at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$1(ShutdownHookManager.scala:205)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.util.Try$.apply(Try.scala:217)
+	at org.apache.spark.util.SparkShutdownHookManager.runAll(ShutdownHookManager.scala:205)
+	at org.apache.spark.util.SparkShutdownHookManager$$anon$2.run(ShutdownHookManager.scala:184)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Opération réussie : le processus de PID 8016 (processus enfant de PID 18704) a été
+arrêté.
+Opération réussie : le processus de PID 18704 (processus enfant de PID 23996) a été
+arrêté.
+Opération réussie : le processus de PID 23996 (processus enfant de PID 26604) a été
+arrêté.

@@ -1,0 +1,20 @@
+﻿Offsets du checkpoint Silver
+[2026-12-18 21:57:27 +00]     0B STANDARD /
+[2026-12-18 21:57:28 +00] 1.2KiB STANDARD 0
+[2026-12-18 21:57:33 +00] 1.2KiB STANDARD 1
+[2026-12-18 22:01:53 +00] 1.2KiB STANDARD 2
+[2026-12-18 22:02:01 +00] 1.2KiB STANDARD 3
+Batch 0 avant la pause
+v1
+{"batchWatermarkMs":0,"batchTimestampMs":1797631048156,"conf":{"spark.sql.streaming.stateStore.providerClass":"org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider","spark.sql.dropDuplicates.deterministicKeyOrder.enabled":"true","spark.sql.streaming.stateStore.rocksdb.mergeOperatorVersion":"2","spark.sql.streaming.stateStore.rocksdb.formatVersion":"5","spark.sql.streaming.queryEvolution.enableSourceEvolution":"false","spark.sql.streaming.stateStore.encodingFormat":"unsaferow","spark.sql.streaming.statefulOperator.useStrictDistribution":"true","spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion":"2","spark.sql.streaming.multipleWatermarkPolicy":"min","spark.sql.streaming.stateStore.rowChecksum.enabled":"false","spark.sql.streaming.statefulOperator.alwaysNullableOutput.enabled":"true","spark.sql.streaming.aggregation.stateFormatVersion":"2","spark.sql.function.protobufExtensions.enabled":"false","spark.sql.shuffle.partitions":"4","spark.sql.streaming.join.stateFormatVersion":"2","spark.sql.streaming.stateStore.compression.codec":"lz4","spark.sql.optimizer.pruneFiltersCanPruneStreamingSubplan":"false"}}
+{"orders":{"0":274,"1":310,"2":260}}
+Batch 2 apres 120 secondes
+v1
+{"batchWatermarkMs":1797629825000,"batchTimestampMs":1797631313752,"conf":{"spark.sql.streaming.stateStore.providerClass":"org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider","spark.sql.dropDuplicates.deterministicKeyOrder.enabled":"true","spark.sql.streaming.stateStore.rocksdb.mergeOperatorVersion":"2","spark.sql.streaming.stateStore.rocksdb.formatVersion":"5","spark.sql.streaming.queryEvolution.enableSourceEvolution":"false","spark.sql.streaming.stateStore.encodingFormat":"unsaferow","spark.sql.streaming.statefulOperator.useStrictDistribution":"true","spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion":"2","spark.sql.streaming.multipleWatermarkPolicy":"min","spark.sql.streaming.stateStore.rowChecksum.enabled":"false","spark.sql.streaming.statefulOperator.alwaysNullableOutput.enabled":"true","spark.sql.streaming.aggregation.stateFormatVersion":"2","spark.sql.function.protobufExtensions.enabled":"false","spark.sql.shuffle.partitions":"4","spark.sql.streaming.join.stateFormatVersion":"2","spark.sql.streaming.stateStore.compression.codec":"lz4","spark.sql.optimizer.pruneFiltersCanPruneStreamingSubplan":"false"}}
+{"orders":{"0":1094,"1":1065,"2":1062}}
+Commits
+[2026-12-18 21:57:27 +00]     0B STANDARD /
+[2026-12-18 21:57:33 +00]    41B STANDARD 0
+[2026-12-18 21:57:34 +00]    41B STANDARD 1
+[2026-12-18 22:02:01 +00]    41B STANDARD 2
+[2026-12-18 22:02:02 +00]    41B STANDARD 3
