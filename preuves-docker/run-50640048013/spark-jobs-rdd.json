@@ -1,0 +1,120 @@
+[
+  {
+    "jobId": 4,
+    "name": "takeOrdered at /project/partie2_rdd.py:101",
+    "submissionTime": "2026-12-20T14:56:21.239GMT",
+    "completionTime": "2026-12-20T14:56:21.555GMT",
+    "stageIds": [
+      6,
+      7
+    ],
+    "jobTags": [],
+    "status": "SUCCEEDED",
+    "numTasks": 4,
+    "numActiveTasks": 0,
+    "numCompletedTasks": 4,
+    "numSkippedTasks": 0,
+    "numFailedTasks": 0,
+    "numKilledTasks": 0,
+    "numCompletedIndices": 4,
+    "numActiveStages": 0,
+    "numCompletedStages": 2,
+    "numSkippedStages": 0,
+    "numFailedStages": 0,
+    "killedTasksSummary": {}
+  },
+  {
+    "jobId": 3,
+    "name": "collect at /project/partie2_rdd.py:83",
+    "submissionTime": "2026-12-20T14:56:20.836GMT",
+    "completionTime": "2026-12-20T14:56:21.219GMT",
+    "stageIds": [
+      5,
+      4
+    ],
+    "jobTags": [],
+    "status": "SUCCEEDED",
+    "numTasks": 4,
+    "numActiveTasks": 0,
+    "numCompletedTasks": 4,
+    "numSkippedTasks": 0,
+    "numFailedTasks": 0,
+    "numKilledTasks": 0,
+    "numCompletedIndices": 4,
+    "numActiveStages": 0,
+    "numCompletedStages": 2,
+    "numSkippedStages": 0,
+    "numFailedStages": 0,
+    "killedTasksSummary": {}
+  },
+  {
+    "jobId": 2,
+    "name": "collect at /project/partie2_rdd.py:63",
+    "submissionTime": "2026-12-20T14:56:20.211GMT",
+    "completionTime": "2026-12-20T14:56:20.819GMT",
+    "stageIds": [
+      2,
+      3
+    ],
+    "jobTags": [],
+    "status": "SUCCEEDED",
+    "numTasks": 4,
+    "numActiveTasks": 0,
+    "numCompletedTasks": 4,
+    "numSkippedTasks": 0,
+    "numFailedTasks": 0,
+    "numKilledTasks": 0,
+    "numCompletedIndices": 4,
+    "numActiveStages": 0,
+    "numCompletedStages": 2,
+    "numSkippedStages": 0,
+    "numFailedStages": 0,
+    "killedTasksSummary": {}
+  },
+  {
+    "jobId": 1,
+    "name": "count at /project/partie2_rdd.py:53",
+    "submissionTime": "2026-12-20T14:56:19.360GMT",
+    "completionTime": "2026-12-20T14:56:20.178GMT",
+    "stageIds": [
+      1
+    ],
+    "jobTags": [],
+    "status": "SUCCEEDED",
+    "numTasks": 2,
+    "numActiveTasks": 0,
+    "numCompletedTasks": 2,
+    "numSkippedTasks": 0,
+    "numFailedTasks": 0,
+    "numKilledTasks": 0,
+    "numCompletedIndices": 2,
+    "numActiveStages": 0,
+    "numCompletedStages": 1,
+    "numSkippedStages": 0,
+    "numFailedStages": 0,
+    "killedTasksSummary": {}
+  },
+  {
+    "jobId": 0,
+    "name": "count at /project/partie2_rdd.py:45",
+    "submissionTime": "2026-12-20T14:56:16.905GMT",
+    "completionTime": "2026-12-20T14:56:19.340GMT",
+    "stageIds": [
+      0
+    ],
+    "jobTags": [],
+    "status": "SUCCEEDED",
+    "numTasks": 2,
+    "numActiveTasks": 0,
+    "numCompletedTasks": 2,
+    "numSkippedTasks": 0,
+    "numFailedTasks": 0,
+    "numKilledTasks": 0,
+    "numCompletedIndices": 2,
+    "numActiveStages": 0,
+    "numCompletedStages": 1,
+    "numSkippedStages": 0,
+    "numFailedStages": 0,
+    "killedTasksSummary": {}
+  }
+]

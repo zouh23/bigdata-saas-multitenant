@@ -1,0 +1,79 @@
+:: loading settings :: file = /project/.github/ci/ivysettings.xml
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Requêtes démarrées : orders_console, orders_bronze, counts_city_status, watermark_windows
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++-------------+-------------+-----------+----------+---------+----------+-----------+-----------+----------+-------------------+
+|order_id     |restaurant_id|customer_id|city      |status   |amount_mad|items_count|distance_km|courier_id|event_time         |
++-------------+-------------+-----------+----------+---------+----------+-----------+-----------+----------+-------------------+
+|CI-before-000|R-001        |C-00000    |Casablanca|CANCELLED|100.0     |2          |3.0        |L-CI-0    |2026-12-20 14:21:00|
+|CI-before-000|R-001        |C-00000    |Casablanca|CANCELLED|100.0     |2          |3.0        |L-CI-0    |2026-12-20 14:21:00|
+|CI-before-001|R-002        |C-00001    |Rabat     |DELIVERED|101.0     |2          |3.0        |L-CI-1    |2026-12-20 14:21:01|
+|CI-before-008|R-009        |C-00008    |Agadir    |CANCELLED|108.0     |2          |3.0        |L-CI-2    |2026-12-20 14:21:08|
+|CI-before-009|R-010        |C-00009    |Casablanca|DELIVERED|109.0     |2          |3.0        |L-CI-0    |2026-12-20 14:21:09|
+|CI-before-010|R-011        |C-00010    |Rabat     |DELIVERED|110.0     |2          |3.0        |L-CI-1    |2026-12-20 14:21:10|
+|CI-after-001 |R-002        |C-00001    |Rabat     |DELIVERED|101.0     |2          |3.0        |L-CI-1    |2026-12-20 14:57:01|
+|CI-after-003 |R-004        |C-00003    |Casablanca|DELIVERED|103.0     |2          |3.0        |L-CI-0    |2026-12-20 14:57:03|
+|CI-after-008 |R-009        |C-00008    |Agadir    |CANCELLED|108.0     |2          |3.0        |L-CI-2    |2026-12-20 14:57:08|
+|CI-after-000 |R-001        |C-00000    |Casablanca|CANCELLED|100.0     |2          |3.0        |L-CI-0    |2026-12-20 14:57:00|
++-------------+-------------+-----------+----------+---------+----------+-----------+-----------+----------+-------------------+
+only showing top 10 rows
+
+{"query": "orders_console", "batchId": 0, "numInputRows": 26, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": null, "endOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "latestOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "numInputRows": 26, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 1.9944768333844738, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "orders_bronze", "batchId": 0, "numInputRows": 26, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": null, "endOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "latestOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "numInputRows": 26, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 2.0913770913770913, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Agadir    |CANCELLED|2    |
+|Rabat     |CANCELLED|2    |
+|Casablanca|CANCELLED|4    |
+|Agadir    |DELIVERED|6    |
+|Rabat     |DELIVERED|6    |
+|Casablanca|DELIVERED|6    |
++----------+---------+-----+
+
+{"query": "counts_city_status", "batchId": 0, "numInputRows": 26, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": null, "endOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "latestOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "numInputRows": 26, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 2.127659574468085, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++------------------------------------------+----------+---------+-----+
+|window                                    |city      |status   |count|
++------------------------------------------+----------+---------+-----+
+|{2026-12-20 14:20:00, 2026-12-20 14:30:00}|Rabat     |DELIVERED|3    |
+|{2026-12-20 14:20:00, 2026-12-20 14:30:00}|Agadir    |DELIVERED|3    |
+|{2026-12-20 14:20:00, 2026-12-20 14:30:00}|Casablanca|DELIVERED|3    |
+|{2026-12-20 14:50:00, 2026-12-20 15:00:00}|Casablanca|DELIVERED|3    |
+|{2026-12-20 14:50:00, 2026-12-20 15:00:00}|Agadir    |DELIVERED|3    |
+|{2026-12-20 14:50:00, 2026-12-20 15:00:00}|Rabat     |DELIVERED|3    |
+|{2026-12-20 14:20:00, 2026-12-20 14:30:00}|Casablanca|CANCELLED|2    |
+|{2026-12-20 14:20:00, 2026-12-20 14:30:00}|Agadir    |CANCELLED|1    |
+|{2026-12-20 14:50:00, 2026-12-20 15:00:00}|Agadir    |CANCELLED|1    |
+|{2026-12-20 14:50:00, 2026-12-20 15:00:00}|Casablanca|CANCELLED|2    |
+|{2026-12-20 14:20:00, 2026-12-20 14:30:00}|Rabat     |CANCELLED|1    |
+|{2026-12-20 14:50:00, 2026-12-20 15:00:00}|Rabat     |CANCELLED|1    |
++------------------------------------------+----------+---------+-----+
+
+-------------------------------------------
+Batch: 1
+-------------------------------------------
++------+----+------+-----+
+|window|city|status|count|
++------+----+------+-----+
++------+----+------+-----+
+
+{"query": "watermark_windows", "batchId": 0, "numInputRows": 26, "eventTime": {"avg": "2026-12-20T14:39:05.076Z", "max": "2026-12-20T14:57:11.000Z", "min": "2026-12-20T14:21:00.000Z", "watermark": "1970-01-01T00:00:00.000Z"}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": null, "endOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "latestOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "numInputRows": 26, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 2.2933756725765195, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "watermark_windows", "batchId": 1, "numInputRows": 0, "eventTime": {"watermark": "2026-12-20T14:47:11.000Z"}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "endOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "latestOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "orders_console", "batchId": 1, "numInputRows": 0, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "endOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "latestOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "orders_bronze", "batchId": 1, "numInputRows": 0, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "endOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "latestOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "counts_city_status", "batchId": 1, "numInputRows": 0, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "endOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "latestOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "watermark_windows", "batchId": 2, "numInputRows": 0, "eventTime": {"watermark": "2026-12-20T14:47:11.000Z"}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "endOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "latestOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "orders_console", "batchId": 1, "numInputRows": 0, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "endOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "latestOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "orders_bronze", "batchId": 1, "numInputRows": 0, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "endOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "latestOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "counts_city_status", "batchId": 1, "numInputRows": 0, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "endOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "latestOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "watermark_windows", "batchId": 2, "numInputRows": 0, "eventTime": {"watermark": "2026-12-20T14:47:11.000Z"}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "endOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "latestOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "orders_console", "batchId": 1, "numInputRows": 0, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "endOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "latestOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}
+{"query": "orders_bronze", "batchId": 1, "numInputRows": 0, "eventTime": {}, "droppedByWatermark": 0, "sources": [{"description": "KafkaV2[Subscribe[orders]]", "startOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "endOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "latestOffset": {"orders": {"2": 9, "1": 4, "0": 13}}, "numInputRows": 0, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 0.0, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}]}

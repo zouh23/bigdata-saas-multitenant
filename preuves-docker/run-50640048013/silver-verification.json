@@ -1,0 +1,9 @@
+{
+  "silver_rows": 24,
+  "silver_distinct_keys": 24,
+  "silver_duplicates": 0,
+  "kafka_rows": 26,
+  "kafka_distinct_keys": 24,
+  "keys_missing_from_silver": 0,
+  "keys_only_in_silver": 0
+}

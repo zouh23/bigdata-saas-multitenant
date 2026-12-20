@@ -23,7 +23,7 @@ Lancer les services natifs Windows depuis PowerShell dans le dossier du projet :
 powershell -NoProfile -ExecutionPolicy Bypass -File .\demarrer_demo_windows.ps1
 ```
 
-- Intégration Docker et journaux : ouvrir l'onglet Actions du dépôt GitHub.
+- Intégration Docker et journaux : ouvrir le [workflow réussi du 20 décembre 2026](https://github.com/zouh23/bigdata-saas-multitenant/actions/runs/50640048013).
 - Spark Master : http://127.0.0.1:8080 (deux Workers actifs).
 - MinIO : http://127.0.0.1:9001, identifiants de démonstration `minioadmin` / `minioadmin`.
 - Dans `lake`, ouvrir `bronze/orders_raw`, `silver/orders_clean`, `gold/kpi_city_10min` et `gold/graph_analysis`.

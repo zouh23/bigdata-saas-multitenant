@@ -67,7 +67,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: preuves-docker
-          path: preuves-docker/
+          path: |
+            preuves-docker/
+            !preuves-docker/run-*/**
           retention-days: 30
       - name: Arrêter les conteneurs
         if: always()

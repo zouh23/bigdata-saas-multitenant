@@ -1,0 +1,48 @@
+:: loading settings :: file = /project/.github/ci/ivysettings.xml
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+TENANT tenant_a : 38 sommets, 46 arêtes, 3 composantes, 6.630 s
++--------------------+------+------------+------------------+
+|id                  |degree|component_id|page_rank         |
++--------------------+------+------------+------------------+
+|tenant_a:role:00    |10    |1000        |2.9793427230046943|
+|tenant_a:role:01    |9     |1000        |2.546076458752515 |
+|tenant_a:resource:06|3     |1000        |2.281061927118264 |
+|tenant_a:role:05    |9     |1000        |2.2427900737759887|
+|tenant_a:resource:10|2     |1000        |1.9893293091884636|
++--------------------+------+------------+------------------+
+only showing top 5 rows
+
+TENANT tenant_b : 38 sommets, 49 arêtes, 2 composantes, 3.879 s
++--------------------+------+------------+------------------+
+|id                  |degree|component_id|page_rank         |
++--------------------+------+------------+------------------+
+|tenant_b:resource:00|6     |2000        |3.0010060362173028|
+|tenant_b:role:00    |10    |2000        |2.676056338028168 |
+|tenant_b:role:02    |9     |2000        |2.2427900737759887|
+|tenant_b:role:04    |9     |2000        |2.2427900737759887|
+|tenant_b:role:05    |8     |2000        |1.8095238095238089|
++--------------------+------+------------+------------------+
+only showing top 5 rows
+
+TENANT tenant_c : 38 sommets, 43 arêtes, 3 composantes, 2.085 s
++--------------------+------+------------+------------------+
+|id                  |degree|component_id|page_rank         |
++--------------------+------+------------+------------------+
+|tenant_c:resource:09|4     |3000        |3.051553767046723 |
+|tenant_c:role:01    |9     |3000        |2.892689470154258 |
+|tenant_c:role:02    |9     |3000        |2.2427900737759887|
+|tenant_c:role:05    |7     |3000        |2.0261569416498983|
+|tenant_c:resource:06|2     |3000        |1.964777554214173 |
++--------------------+------+------------+------------------+
+only showing top 5 rows
+
++---------+--------+----------+
+|tenant_id|vertices|mismatches|
++---------+--------+----------+
+|tenant_c |38      |0         |
+|tenant_a |38      |0         |
+|tenant_b |38      |0         |
++---------+--------+----------+
+
+COMPARISON: 114 vertices, 0 mismatches
+Temps GraphX (analyses et exports) : 16.883 s

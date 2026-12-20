@@ -2,6 +2,14 @@
 
 **Livrables :** [rapport PDF](Rapport_Final_BigData_Mokadami_Mhamdi.pdf) · [guide de soutenance](Soutenance_BigData.md) · [workflow Docker](https://github.com/zouh23/bigdata-saas-multitenant/actions/workflows/docker-verification.yml)
 
+**Validation Docker complète :** [exécution réussie du 20 décembre 2026](https://github.com/zouh23/bigdata-saas-multitenant/actions/runs/50640048013). Les six parties ont été exécutées sur Spark 3.5.0. Le test Kafka a confirmé 26 messages, 24 clés Silver uniques, aucune perte ni doublon, et la comparaison GraphFrames/GraphX a confirmé les degrés identiques des 114 sommets.
+
+[Preuves Docker](preuves-docker/run-50640048013/) · [preuves locales](preuves/) · [capture du cluster](preuves-docker/run-50640048013/spark-master-docker.png) · [DAG RDD](preuves-docker/run-50640048013/spark-dag-rdd-replay.png) · [DAG DataFrames](preuves-docker/run-50640048013/spark-dag-dataframe-replay.png)
+
+Autres preuves : [sink console](preuves/extrait_streaming_console.png), [historique Delta](preuves/extrait_delta_history.png), [consumer groups](preuves/extrait_consumer_groups.png), [motifs GraphFrames](preuves/extrait_graphframes.png), [PageRank et comparaison GraphX](preuves/extrait_graphx.png) et [liste des objets MinIO](preuves-docker/run-50640048013/minio-objects.log).
+
+Le rapport de 10 pages peut être régénéré avec `python -m pip install reportlab` puis `python generate_final_report.py --run-id 50640048013 --validated`.
+
 **École Marocaine des Sciences de l'Ingénieur (EMSI)**  
 **Niveau :** 5ème Année Ingénierie Informatique & Réseaux  
 **Auteurs :** Binôme de projet  
@@ -72,6 +80,7 @@ Application SaaS (Next.js / PostgreSQL)
 
 ### Étape 1 : Démarrage du cluster via Docker Compose
 ```bash
+docker compose build minio
 docker compose up -d
 ```
 Services disponibles :

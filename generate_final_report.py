@@ -48,6 +48,8 @@ def build(report_path, run_dir, run_id, validated):
     counts = json.loads((ROOT / 'preuves/jalon2_verification.json').read_text(encoding='utf-8'))
     graphx_path = run_dir / 'partie6-graphx.log'
     graphx = read(graphx_path if graphx_path.exists() else ROOT / 'preuves/partie6_graphx.log')
+    graphframes_path = run_dir / 'partie6-graphframes.log'
+    graphframes = read(graphframes_path) if graphframes_path.exists() else ''
     story = []
     width = A4[0] - 3.4 * cm
 
@@ -178,11 +180,12 @@ def build(report_path, run_dir, run_id, validated):
     table([['Requête', 'Mode / destination'], ['orders_console', 'append — événements typés'], ['orders_bronze', 'append — JSONL bruts dans MinIO'],
            ['counts_city_status', 'complete — comptage cumulé par ville et statut'], ['watermark_windows', 'update — agrégation fenêtrée avec watermark']], [.40, .60])
     p('Append publie les lignes nouvelles, update les lignes modifiées, complete l’ensemble de la table agrégée. Le trigger processingTime déclenche les lots périodiques. Le traitement continuous est expérimental et offre une garantie au moins une fois pour les opérateurs compatibles.')
-    code('Journal réel orders_console (test MinIO du 18/12)\nBatch 0 : 614 événements | Batch 1 : 8 | Batch 2 : 100\nBatch 3 : 99 événements  | Batch 4 : 23')
+    p('Le journal orders_console du 18/12 enregistre cinq lots de 614, 8, 100, 99 et 23 événements.', 'Small')
+    figure([ROOT / 'preuves/extrait_streaming_console.png'], 'Extrait du journal réel du sink console, deux micro-batches.', 2.6 * cm)
     sub('Expérience sur un événement tardif')
     code('12:00 -> 12:30 -> 12:31 : watermark = 12:21 UTC\nÉvénement suivant : 12:16 UTC (15 minutes de retard)\nnumRowsDroppedByWatermark = 1 ; Bronze contient les 4 messages')
     p('Le watermark dépend du plus grand event_time observé. La fenêtre 12:10–12:20 est fermée au moment où le message retardé arrive. La requête fenêtrée l’écarte. Bronze conserve le message original.')
-    figure([ROOT / 'preuves/minio_bronze_reel.png'], 'Figure 4 — objets JSONL Bronze visibles dans la console MinIO réelle.', 6.1 * cm)
+    figure([ROOT / 'preuves/minio_bronze_reel.png'], 'Figure 4 — objets JSONL Bronze visibles dans la console MinIO réelle.', 4.8 * cm)
     p('Le producteur a publié 232 messages en 12 secondes (19,3 messages/s, démarrage inclus). Le test contrôlé du watermark est conservé dans partie4_kafka.log.', 'Small')
     page()
 
@@ -218,10 +221,11 @@ def build(report_path, run_dir, run_id, validated):
     title('Partie 6', 'Modèle multi-tenant et GraphFrames')
     p('Le jeu synthétique déterministe contient trois tenants, chacun avec 20 utilisateurs, 6 rôles et 12 ressources. Le préfixe tenant et le VertexId numérique global évitent les collisions. Les relations modélisent HAS_ROLE et CAN_ACCESS.')
     table([['Table', 'Schéma'], ['Sommets', 'id, vertex_id (Long), tenant_id, type, label'],
-           ['Arêtes', 'src, dst, src_id, dst_id, relationship, tenant_id']], [.26, .74])
+           ['Arêtes', 'src, dst, relationship, authorised (brut) ; src_id, dst_id, tenant_id (Silver)']], [.26, .74])
     code('GraphFrame(vertices, edges)\nfind("(u)-[ur]->(r); (r)-[rr]->(s)")\nfiltre : ur.relationship=HAS_ROLE et rr.relationship=CAN_ACCESS\ninDegrees / outDegrees / degree')
     table([['Tenant', 'Sommets', 'Arêtes valides', 'Motifs'], ['tenant_a', '38', '46', '84'], ['tenant_b', '38', '49', '100'],
            ['tenant_c', '38', '43', '75'], ['Total', '114', '138', '259']], [.30, .23, .24, .23])
+    p('Exemple de motif retourné : tenant_a:user:00 → tenant_a:role:00 → tenant_a:resource:06.', 'Small')
     figure([run_dir / 'graphe_tenant_a.png', ROOT / 'preuves/graphe_tenant_a.png'], 'Figure 6 — sous-graphe réel tenant_a:user:00, cinq rôles et dix ressources accessibles.', 9.0 * cm)
     page()
 
@@ -234,6 +238,10 @@ def build(report_path, run_dir, run_id, validated):
     if rank:
         code('Extrait réel GraphX :\n' + rank)
     p('La comparaison des API oppose les motifs déclaratifs et les DataFrames optimisés de GraphFrames aux RDD et algorithmes de graphe de GraphX. Sur Windows, GraphFrames a pris 260,087 s au premier passage et 4,901 s avec cache, tandis que GraphX a pris 21,826 s avec PageRank, composantes et exports. Les périmètres de calcul diffèrent.')
+    docker_gf = number(graphframes, r'Temps GraphFrames \(analyses et exports\)\s*:\s*([\d.,]+)')
+    docker_gx = number(graphx, r'Temps GraphX \(analyses et exports\)\s*:\s*([\d.,]+)')
+    if validated and docker_gf != '—' and docker_gx != '—':
+        p(f'Sur le cluster Docker : GraphFrames {docker_gf} s et GraphX {docker_gx} s, exports compris.', 'Small')
     table([['Règle', 'Anomalies observées'], ['Au moins 4 rôles', 'tenant_a:user:00 — 5 rôles'], ['Au moins 4 rôles par ressource', 'tenant_b:resource:00 — 6 ; tenant_c:resource:09 — 4'],
            ['Au moins 9 ressources accessibles', 'tenant_a:user:00 — 10'], ['Lien inter-tenant', 'tenant_a:user:01 → tenant_b:role:00 — rejeté']], [.40, .60])
     p('Le graphe nettoyé contient zéro arête inter-tenant. PageRank décrit la centralité structurelle. Les cinq alertes appellent une vérification des politiques de droits réelles et les seuils sont pédagogiques.')
@@ -245,7 +253,7 @@ def build(report_path, run_dir, run_id, validated):
     p('La chaîne traite des événements Kafka en batch et en streaming, conserve les données brutes et nettoyées dans MinIO, produit des KPI transactionnels et analyse les relations d’accès par tenant. Les six scripts PySpark et le programme Scala sont disponibles dans le dépôt.')
     table([['Runtime', 'Dépendances'], ['Docker (Linux)', 'Spark 3.5.0, Scala 2.12, Delta 3.0.0, GraphFrames 0.12.3, Hadoop AWS 3.3.4'],
            ['Windows (tests complémentaires)', 'Spark 4.3.0, Scala 2.13, Delta 4.5.0, GraphFrames 0.12.3, Hadoop AWS 3.5.0']], [.38, .62])
-    code('docker compose up -d\nspark-submit --packages ... partie5_pipeline.py --available-now\nspark-submit --packages io.graphframes:graphframes-spark3_2.12:0.12.3,...\n  partie6_graphframes.py\nspark-submit --class Partie6GraphX ... partie6-graphx.jar')
+    code('docker compose build minio\ndocker compose up -d\nspark-submit --packages ... partie5_pipeline.py --available-now\nspark-submit --packages io.graphframes:graphframes-spark3_2.12:0.12.3,...\n  partie6_graphframes.py\nspark-submit --class Partie6GraphX ... partie6-graphx.jar')
     sub('Dépôt et preuves')
     p('https://github.com/zouh23/bigdata-saas-multitenant')
     p(f'Workflow Docker : https://github.com/zouh23/bigdata-saas-multitenant/actions/runs/{run_id}', 'Small')
@@ -257,9 +265,9 @@ def build(report_path, run_dir, run_id, validated):
             p('Docker a validé les parties 1 à 5 ainsi que GraphFrames. GraphX a été validé sous Windows et la vérification de son empaquetage Scala dans Docker reste en cours.')
         else:
             p('Docker a démarré et les parties 1 à 5 ont été vérifiées. Les graphes ont été vérifiés sous Windows. Le statut final du test GraphFrames/GraphX sous Docker reste à confirmer.')
-    table([['Preuve', 'Fichier'], ['Spark UI / DAG', 'spark-master.json, spark-dag-rdd.png, spark-dag-dataframe.png'],
+    table([['Preuve', 'Fichier'], ['Spark UI / DAG', 'spark-master-docker.png, spark-dag-rdd-replay.png, spark-dag-dataframe-replay.png'],
            ['Batch / SQL / streaming', 'partie2.log, partie3.log, partie4.log'], ['Reprise et Delta', 'partie5_checkpoint_offsets.log, partie5_consumer_groups.log, partie5_verification.log'],
-           ['Graphes / stockage', 'partie6-graphframes.log, partie6-graphx.log, jalon2_mc_ls.log, jalon2_verification.json']], [.32, .68])
+           ['Graphes / stockage', 'partie6-graphframes.log, partie6-graphx.log, minio-objects.log, jalon2_verification.json']], [.32, .68])
     p('Limites : les données sont synthétiques, le Kafka utilisé comporte un broker et les fenêtres ouvertes attendent l’avancement du watermark. Le déploiement local Docker nécessite la virtualisation ; GitHub Actions fournit un environnement Linux distant éphémère. Les preuves et le README décrivent les commandes de reproduction.')
 
     def footer(canvas, doc):
@@ -280,7 +288,7 @@ def build(report_path, run_dir, run_id, validated):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--run-id', default='50500217961')
+    parser.add_argument('--run-id', default='50640048013')
     parser.add_argument('--validated', action='store_true')
     parser.add_argument('--output', default='Rapport_Final_BigData_Mokadami_Mhamdi.pdf')
     args = parser.parse_args()
