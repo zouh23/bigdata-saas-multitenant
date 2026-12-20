@@ -73,14 +73,14 @@ Path('preuves-docker/silver-verification.json').write_text(json.dumps(data, inde
 PY
 
 docker compose exec -T -u root spark-master python3 -m pip install --target /tmp/graphframes-client graphframes-py==0.12.3 matplotlib typing_extensions
-docker compose exec -T -u 185 -e PYTHONPATH=/tmp/graphframes-client spark-master \
+docker compose exec -T -u 185 -e PYTHONPATH=/tmp/graphframes-client -e MPLCONFIGDIR=/tmp/matplotlib spark-master \
   /opt/spark/bin/spark-submit --master spark://spark-master:7077 --conf spark.driver.host=spark-master \
   --conf spark.driver.bindAddress=0.0.0.0 --conf spark.cores.max=4 --conf spark.executor.memory=1g \
   --conf spark.jars.ivy=/tmp/ivy --conf spark.jars.ivySettings=/project/.github/ci/ivysettings.xml \
   --packages io.graphframes:graphframes-spark3_2.12:0.12.3,org.apache.hadoop:hadoop-aws:3.3.4 \
   /project/partie6_graphframes.py --master spark://spark-master:7077 --minio-endpoint http://minio:9000 \
   --visualization /project/preuves-docker/graphe_tenant_a.png | tee preuves-docker/partie6-graphframes.log
-docker compose exec -T -u root spark-master sh -ec 'mkdir -p /tmp/graphx-classes; java -cp "/opt/spark/jars/*" scala.tools.nsc.Main -usejavacp -d /tmp/graphx-classes /project/Partie6GraphX.scala; jar cf /tmp/partie6-graphx.jar -C /tmp/graphx-classes .'
+docker compose exec -T -u root spark-master sh -ec 'mkdir -p /tmp/graphx-classes; java -cp "/opt/spark/jars/*" scala.tools.nsc.Main -usejavacp -d /tmp/graphx-classes /project/Partie6GraphX.scala; cd /tmp/graphx-classes; python3 -m zipfile -c /tmp/partie6-graphx.jar ./*.class'
 spark_submit --packages org.apache.hadoop:hadoop-aws:3.3.4 --class Partie6GraphX /tmp/partie6-graphx.jar s3a://lake http://minio:9000 | tee preuves-docker/partie6-graphx.log
 grep -q 'COMPARISON: 114 vertices, 0 mismatches' preuves-docker/partie6-graphx.log
 
