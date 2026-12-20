@@ -1,0 +1,38 @@
+[
+  {
+    "id": "app-20261220144537-0002",
+    "name": "Projet_SaaS_Partie3_DataFrames",
+    "attempts": [
+      {
+        "startTime": "2026-12-20T14:45:36.664GMT",
+        "endTime": "2026-12-20T14:45:58.664GMT",
+        "lastUpdated": "2026-12-20T14:45:58.704GMT",
+        "duration": 22000,
+        "sparkUser": "spark",
+        "completed": true,
+        "appSparkVersion": "3.5.0",
+        "startTimeEpoch": 1797777936664,
+        "endTimeEpoch": 1797777958664,
+        "lastUpdatedEpoch": 1797777958704
+      }
+    ]
+  },
+  {
+    "id": "app-20261220144524-0001",
+    "name": "Projet_SaaS_Partie2_RDD",
+    "attempts": [
+      {
+        "startTime": "2026-12-20T14:45:23.748GMT",
+        "endTime": "2026-12-20T14:45:33.596GMT",
+        "lastUpdated": "2026-12-20T14:45:33.619GMT",
+        "duration": 9848,
+        "sparkUser": "spark",
+        "completed": true,
+        "appSparkVersion": "3.5.0",
+        "startTimeEpoch": 1797777923748,
+        "endTimeEpoch": 1797777933596,
+        "lastUpdatedEpoch": 1797777933619
+      }
+    ]
+  }
+]

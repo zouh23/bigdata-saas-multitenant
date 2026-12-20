@@ -146,7 +146,7 @@ def build(report_path, run_dir, run_id, validated):
         jobs = json.loads(jobs_path.read_text(encoding='utf-8'))
         stages = len({stage for job in jobs for stage in job.get('stageIds', [])})
         p(f'Historique Spark UI : {len(jobs)} jobs, {stages} stages distincts. Le job représenté contient {max(len(job.get("stageIds", [])) for job in jobs)} stages.', 'Small')
-    if not figure([run_dir / 'spark-dag-rdd.png'], 'Figure 2 — DAG et stages d’un job RDD (interface Spark History réelle).', 8.0 * cm):
+    if not figure([run_dir / 'spark-dag-rdd-replay.png', run_dir / 'spark-dag-rdd.png'], 'Figure 2 — DAG et stages d’un job RDD (interface Spark History et événements Docker réels).', 8.0 * cm):
         code('Lineage réel (toDebugString)\nPythonRDD -> MapPartitionsRDD -> ShuffledRDD\n  -> PairwiseRDD (reduceByKey) -> PythonRDD -> HadoopRDD')
         p('La sortie complète se trouve dans partie2.log. Le journal des événements Spark permet de rejouer les détails du DAG.', 'Small')
     page()
@@ -169,7 +169,7 @@ def build(report_path, run_dir, run_id, validated):
     sub('Plan physique réellement observé')
     code('== Optimized Logical Plan ==\nProject ...\n+- Join Inner, (restaurant_id#1 = restaurant_id#20)\n== Physical Plan ==\nAdaptiveSparkPlan\n+- BroadcastHashJoin [restaurant_id#1], [restaurant_id#20], Inner, BuildRight')
     p('Catalyst pousse les filtres vers la lecture JSON. Le référentiel restaurants est diffusé aux Executors par broadcast. Le résultat Parquet est partitionné par les six villes et transféré dans Silver.')
-    figure([run_dir / 'spark-dag-dataframe.png'], 'Figure 3 — DAG Spark SQL issu de Spark History.', 6.2 * cm)
+    figure([run_dir / 'spark-dag-dataframe-replay.png', run_dir / 'spark-dag-dataframe.png'], 'Figure 3 — DAG Spark SQL issu des événements Docker dans Spark History.', 6.2 * cm)
     page()
 
     # Page 5 — Part 4
@@ -252,7 +252,11 @@ def build(report_path, run_dir, run_id, validated):
     if validated:
         p('Le workflow d’intégration a exécuté les six parties avec Docker Compose sur un runner Linux. Ses artefacts contiennent la preuve de démarrage, les journaux Spark, les résultats Bronze/Silver/Gold ainsi que les analyses de graphes.')
     else:
-        p('Docker a démarré et les parties 1 à 5 ont été vérifiées. Les graphes ont été vérifiés sous Windows. Le statut final du test GraphFrames/GraphX sous Docker reste à confirmer.')
+        graph_log = run_dir / 'partie6-graphframes.log'
+        if graph_log.exists() and 'Temps GraphFrames' in read(graph_log):
+            p('Docker a validé les parties 1 à 5 ainsi que GraphFrames. GraphX a été validé sous Windows et la vérification de son empaquetage Scala dans Docker reste en cours.')
+        else:
+            p('Docker a démarré et les parties 1 à 5 ont été vérifiées. Les graphes ont été vérifiés sous Windows. Le statut final du test GraphFrames/GraphX sous Docker reste à confirmer.')
     table([['Preuve', 'Fichier'], ['Spark UI / DAG', 'spark-master.json, spark-dag-rdd.png, spark-dag-dataframe.png'],
            ['Batch / SQL / streaming', 'partie2.log, partie3.log, partie4.log'], ['Reprise et Delta', 'partie5_checkpoint_offsets.log, partie5_consumer_groups.log, partie5_verification.log'],
            ['Graphes / stockage', 'partie6-graphframes.log, partie6-graphx.log, jalon2_mc_ls.log, jalon2_verification.json']], [.32, .68])

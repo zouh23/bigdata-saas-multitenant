@@ -1,0 +1,133 @@
+:: loading settings :: file = /project/.github/ci/ivysettings.xml
+================================================================================
+                PARTIE 3 : SPARK SQL ET DATAFRAMES                             
+================================================================================
+[*] Chargement des DataFrames avec schémas stricts...
+[OK] Orders count : 51015 lignes
+[OK] Restaurants count : 200 lignes
+
+Schéma DataFrame Orders :
+root
+ |-- order_id: string (nullable = true)
+ |-- restaurant_id: string (nullable = true)
+ |-- customer_id: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- status: string (nullable = true)
+ |-- amount_mad: double (nullable = true)
+ |-- items_count: integer (nullable = true)
+ |-- distance_km: double (nullable = true)
+ |-- courier_id: string (nullable = true)
+ |-- event_time: string (nullable = true)
+
+
+--------------------------------------------------------------------------------
+ [2.1] CHIFFRE D'AFFAIRES PAR VILLE (API DATAFRAME)
+--------------------------------------------------------------------------------
++----------+------------+------------+----------------+
+|city      |ca_total_mad|nb_commandes|panier_moyen_mad|
++----------+------------+------------+----------------+
+|Agadir    |1389017.06  |6257        |221.99          |
+|Marrakech |1363983.02  |6177        |220.82          |
+|Casablanca|1358648.92  |6084        |223.32          |
+|Fes       |1356111.53  |6135        |221.05          |
+|Tanger    |1346997.42  |5999        |224.54          |
+|Rabat     |1294827.03  |5884        |220.06          |
++----------+------------+------------+----------------+
+
+
+--------------------------------------------------------------------------------
+ [2.2] CHIFFRE D'AFFAIRES PAR VILLE (SPARK SQL)
+--------------------------------------------------------------------------------
++----------+------------+------------+----------------+
+|city      |ca_total_mad|nb_commandes|panier_moyen_mad|
++----------+------------+------------+----------------+
+|Agadir    |1389017.06  |6257        |221.99          |
+|Marrakech |1363983.02  |6177        |220.82          |
+|Casablanca|1358648.92  |6084        |223.32          |
+|Fes       |1356111.53  |6135        |221.05          |
+|Tanger    |1346997.42  |5999        |224.54          |
+|Rabat     |1294827.03  |5884        |220.06          |
++----------+------------+------------+----------------+
+
+
+--------------------------------------------------------------------------------
+ [3] JOINTURE ET CHIFFRE D'AFFAIRES PAR CATÉGORIE ET PAR VILLE
+--------------------------------------------------------------------------------
++--------+----------+------------+------------+
+|category|city      |ca_total_mad|nb_commandes|
++--------+----------+------------+------------+
+|sushi   |Casablanca|193260.56   |868         |
+|sushi   |Fes       |191539.27   |862         |
+|pizza   |Marrakech |191302.02   |852         |
+|sushi   |Marrakech |191111.36   |873         |
+|burger  |Agadir    |188062.83   |855         |
+|pizza   |Rabat     |187197.53   |816         |
+|sushi   |Agadir    |185744.69   |848         |
+|burger  |Tanger    |185143.46   |829         |
+|pizza   |Tanger    |183742.49   |807         |
+|tacos   |Casablanca|181459.91   |784         |
+|italien |Agadir    |180963.33   |810         |
+|burger  |Casablanca|180817.28   |811         |
+|pizza   |Agadir    |180653.58   |813         |
+|burger  |Fes       |176986.41   |786         |
+|tacos   |Fes       |176115.19   |796         |
++--------+----------+------------+------------+
+only showing top 15 rows
+
+
+--------------------------------------------------------------------------------
+ [4] COMPARAISON DE PERFORMANCE : UDF PYTHON VS EXPRESSION NATIVE CATALYST
+--------------------------------------------------------------------------------
+  • Temps d'exécution avec UDF Python      : 1.7716 s
+  • Temps d'exécution sans UDF (when/native): 0.7366 s
+  • Facteur d'accélération (Speedup)       : 2.41x plus rapide sans UDF !
+
+Répartition des tranches de distance (Version Native) :
+    - long : 30911 commandes
+    - moyen : 13370 commandes
+    - court : 6734 commandes
+
+--------------------------------------------------------------------------------
+ [5] ÉCRITURE EN PARQUET DANS LAKE/SILVER/ORDERS_HISTORY/ (PARTITION PAR VILLE)
+--------------------------------------------------------------------------------
+[OK] Données écrites avec succès en Parquet dans : lake/silver/orders_history
+     Partitions créées (6) : city=Casablanca, city=Agadir, city=Tanger, city=Rabat, city=Fes, city=Marrakech
+
+--------------------------------------------------------------------------------
+ [6] SORTIE DE EXPLAIN(TRUE) SUR LA REQUÊTE DE JOINTURE
+--------------------------------------------------------------------------------
+== Parsed Logical Plan ==
+'Join UsingJoin(Inner, [restaurant_id])
+:- Filter (status#4 = DELIVERED)
+:  +- Relation [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] json
++- Relation [restaurant_id#20,name#21,city#22,category#23,latitude#24,longitude#25] json
+
+== Analyzed Logical Plan ==
+restaurant_id: string, order_id: string, customer_id: string, city: string, status: string, amount_mad: double, items_count: int, distance_km: double, courier_id: string, event_time: string, name: string, city: string, category: string, latitude: double, longitude: double
+Project [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#9, name#21, city#22, category#23, latitude#24, longitude#25]
++- Join Inner, (restaurant_id#1 = restaurant_id#20)
+   :- Filter (status#4 = DELIVERED)
+   :  +- Relation [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] json
+   +- Relation [restaurant_id#20,name#21,city#22,category#23,latitude#24,longitude#25] json
+
+== Optimized Logical Plan ==
+Project [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#9, name#21, city#22, category#23, latitude#24, longitude#25]
++- Join Inner, (restaurant_id#1 = restaurant_id#20)
+   :- Filter ((isnotnull(status#4) AND (status#4 = DELIVERED)) AND isnotnull(restaurant_id#1))
+   :  +- Relation [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] json
+   +- Filter isnotnull(restaurant_id#20)
+      +- Relation [restaurant_id#20,name#21,city#22,category#23,latitude#24,longitude#25] json
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- Project [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#9, name#21, city#22, category#23, latitude#24, longitude#25]
+   +- BroadcastHashJoin [restaurant_id#1], [restaurant_id#20], Inner, BuildRight, false
+      :- Filter ((isnotnull(status#4) AND (status#4 = DELIVERED)) AND isnotnull(restaurant_id#1))
+      :  +- FileScan json [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] Batched: false, DataFilters: [isnotnull(status#4), (status#4 = DELIVERED), isnotnull(restaurant_id#1)], Format: JSON, Location: InMemoryFileIndex(1 paths)[file:/project/lake/bronze/history/orders_history.jsonl], PartitionFilters: [], PushedFilters: [IsNotNull(status), EqualTo(status,DELIVERED), IsNotNull(restaurant_id)], ReadSchema: struct<order_id:string,restaurant_id:string,customer_id:string,city:string,status:string,amount_m...
+      +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=563]
+         +- Filter isnotnull(restaurant_id#20)
+            +- FileScan json [restaurant_id#20,name#21,city#22,category#23,latitude#24,longitude#25] Batched: false, DataFilters: [isnotnull(restaurant_id#20)], Format: JSON, Location: InMemoryFileIndex(1 paths)[file:/project/restaurants.json], PartitionFilters: [], PushedFilters: [IsNotNull(restaurant_id)], ReadSchema: struct<restaurant_id:string,name:string,city:string,category:string,latitude:double,longitude:dou...
+
+
+[*] Temps total d'exécution Partie 3 (DataFrames) : 20.075 secondes
+

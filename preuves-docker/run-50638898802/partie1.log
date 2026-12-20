@@ -1,0 +1,17 @@
+:: loading settings :: file = /project/.github/ci/ivysettings.xml
+================================================================================
+                PARTIE 1 : INITIALISATION DE LA SPARK SESSION                  
+================================================================================
+[*] Initialisation de la SparkSession connectée à : spark://spark-master:7077
+[*] Nom de l'application : Projet_SaaS_MultiTenant_Partie1
+
+================================================================================
+                      INFORMATIONS DU CLUSTER SPARK                            
+================================================================================
+  • Version de Apache Spark       : 3.5.0
+  • Spark Master URL              : spark://spark-master:7077
+  • Nom de l'application (appName): Projet_SaaS_MultiTenant_Partie1
+  • Cœurs disponibles / parallélisme: 2 (sc.defaultParallelism)
+================================================================================
+
+[OK] SparkSession fermée avec succès.
